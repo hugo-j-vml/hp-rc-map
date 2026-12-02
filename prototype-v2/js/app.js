@@ -939,8 +939,10 @@
 
   // ---------- Panel rendering ----------
   // The creative's base plate closes the home and profile panes: a torn, patterned edge, then a solid bar with "Back to top".
-  function backToTop(onBand) {
-    return '<div class="base-plate' + (onBand ? " on-band" : "") + '"><img src="images/design/base-plate' + (onBand ? "-no-backing" : "") + '.svg" alt="">' +
+  // onBand: the landing's sand band shows through; onWhite: the current profile layout's white nearby section runs down to the plate.
+  function backToTop(onBand, onWhite) {
+    var bare = onBand || onWhite;
+    return '<div class="base-plate' + (onBand ? " on-band" : "") + (onWhite ? " on-white" : "") + '"><img src="images/design/base-plate' + (bare ? "-no-backing" : "") + '.svg" alt="">' +
       '<button type="button" class="back-top" data-action="top"><img src="images/design/back-to-top-icon.svg" alt="">Back to top</button></div>';
   }
 
@@ -948,7 +950,7 @@
     opts = opts || {};
     var c = state.selected ? byId[state.selected] : null;
     var html = state.view === "filters" ? renderFilters() : state.view === "profile" && c ? renderProfile(c) : renderHome() + backToTop(true);
-    if (state.view === "profile" && c) html += backToTop();
+    if (state.view === "profile" && c) html += backToTop(false, !options.classicProfile);
     var scroll = el.body.scrollTop;
     el.body.innerHTML = html;
     el.body.scrollTop = opts.keepScroll ? scroll : 0;

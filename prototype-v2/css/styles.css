@@ -726,6 +726,8 @@ img.hero { width: 100%; border-radius: 0; }
 .base-plate { margin-top: 64px; }
 /* On the landing panel the story band's sand carries on through a 16px gap (client edit; the profiles keep 64px), down to the plate. */
 .base-plate.on-band { margin-top: 0; padding-top: 16px; background: var(--sand-dark); }
+/* Current profile layout (client edit): the white nearby section carries on down to the plate, keeping the 64px of space above it. */
+.base-plate.on-white { margin-top: 0; padding-top: 64px; background: var(--white); }
 .base-plate > img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 67; }
 .back-top {
   display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: -1px;
