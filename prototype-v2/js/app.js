@@ -860,7 +860,7 @@
     c.works.forEach(function (w) { if (w.program && programs.indexOf(w.program) === -1) programs.push(w.program); });
     var explainers = programs.map(function (id) {
       var e = programsById[id].explainer;
-      return '<div class="explainer"><h4>' + esc(e.title) + "</h4><p>" + esc(e.body) + "</p>" +
+      return '<div class="explainer"><h3>' + esc(e.title) + "</h3><p>" + esc(e.body) + "</p>" +
         '<a class="link-arrow" href="#">' + esc(e.link) + icon("arrow-right") + "</a></div>";
     }).join("");
 
