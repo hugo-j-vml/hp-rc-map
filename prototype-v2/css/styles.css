@@ -338,7 +338,7 @@ img.hero { width: 100%; border-radius: 0; }
 .profile-intro { padding: 0 32px 24px; color: var(--navy); }
 .profile-intro:has(+ .profile-main.simple) { padding-bottom: 0; }
 .phonetic-row { display: flex; align-items: center; gap: 8px; }
-.phonetic { font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: .02em; color: var(--navy); }
+.phonetic { font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: .02em; color: var(--navy); }
 .say-name {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   width: 40px; height: 40px; border-radius: 20px; color: #212121;
