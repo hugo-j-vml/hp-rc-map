@@ -1052,7 +1052,7 @@
         // Placeholder: no recordings yet. Show the playing state for about as long as a clip would last.
         var btn = e && e.target.closest(".say-name");
         if (btn) { btn.classList.add("playing"); setTimeout(function () { btn.classList.remove("playing"); }, 1600); }
-        toast("[A recording of a community member saying " + byId[state.selected].name + " plays here]");
+        toast("[A recording of the correct pronunciation of " + byId[state.selected].name + " plays here]");
         break;
       case "soon":
         toast("This page is not part of the prototype");
