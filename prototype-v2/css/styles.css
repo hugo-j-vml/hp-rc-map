@@ -321,7 +321,7 @@ img.hero { width: 100%; border-radius: 0; }
 /* The name sits in the bar with Share and Close (client edit), and the bar scrolls away with the content rather than sticking. */
 .profile-bar {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
-  min-height: 48px; padding: 8px 16px 0 32px; background: var(--sand);
+  min-height: 48px; padding: 16px 16px 0 32px; background: var(--sand);
 }
 .profile-bar h2 { flex: 1; min-width: 0; font-size: 32px; font-weight: 700; line-height: 1.45; color: var(--red); overflow-wrap: anywhere; }
 .profile-bar .actions { display: flex; gap: 16px; flex-shrink: 0; margin-top: 13px; }
@@ -645,7 +645,7 @@ img.hero { width: 100%; border-radius: 0; }
 /* Phones only: 16px from the screen edge. Tablets (601-900px) keep the desktop 32px sides. */
 @media (max-width: 600px) {
   .home { --pad: 16px; }
-  .profile-bar { padding: 8px 16px 0; }
+  .profile-bar { padding: 16px 16px 0; }
   .profile-name, .profile-intro, .section { padding-left: 16px; padding-right: 16px; }
   .about, .contact { padding-left: 16px; padding-right: 16px; }
   /* Slimmer side padding so Call and Email fit on one line at phone widths. */
