@@ -27,6 +27,11 @@ window.RC_CONTENT = {
   // Traditional Owner groups and languages by community id, as lists of names, e.g. papulankutja: { owners: ["..."], languages: ["..."] }.
   // Placeholders show wherever a community has none. Real names are still to come.
   communityDetails: {},
+  // How to say each community's name, respelled in syllables with the stressed one in capitals, as Australian media do. We don't
+  // guess these: every community shows the placeholder (which spells "Phonetics placeholder" the same way) until HP supplies real ones.
+  // Keyed by community id, e.g. { papulankutja: "[...]" }.
+  phoneticPlaceholder: "[fuh-NET-iks PLAYSS-hohl-duh]",
+  communityPhonetics: {},
 
   programs: [
     {

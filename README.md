@@ -32,7 +32,7 @@ It is built from these inputs:
   - Every profile lists the nearest communities, worked out from the real coordinates.
   - Closing a profile with the cross (or Escape) zooms the map back out to the whole state.
   - Each profile's key facts sit in an "About" box, followed by the works under a "Works" label (sample and placeholder works for now).
-  - Every profile has a "Hear how to say" button next to the name. It shows a placeholder until community recordings are supplied.
+  - In version 2 the name sits in the profile header with Share and Close (it scrolls away with the content rather than sticking), followed by its phonetic spelling and the "Hear how to say" button, then any other names. A high content profile shows its photo next, then the details; a low content one shows the details straight after. Every community shows the placeholder spelling until real ones go in `communityPhonetics` in `content.js`. The hear button shows a placeholder message until community recordings are supplied.
 - Deep links (`index.html#community=kiwirrkurra`) and Share (copies the link).
 - Desktop and mobile layouts. On mobile, the panel becomes a bottom sheet, with the key and zoom buttons bottom right just above it.
 - A wireframe of the live Horizon Power Remote Communities site header, with the real logo from the creative's design.

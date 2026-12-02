@@ -783,7 +783,7 @@
   }
 
   function profileBar(c) {
-    return '<div class="profile-bar"><div class="actions"><button type="button" data-action="share" aria-label="Share ' + esc(c.name) + '">' + icon("share") + "</button>" +
+    return '<div class="profile-bar"><h2 id="profile-title">' + esc(c.name) + '</h2><div class="actions"><button type="button" data-action="share" aria-label="Share ' + esc(c.name) + '">' + icon("share") + "</button>" +
       '<button type="button" data-action="close" aria-label="Close">' + icon("close") + "</button></div></div>";
   }
 
@@ -793,7 +793,6 @@
 
   function renderStoryProfile(c) {
     var s = c.story;
-    var aka = c.otherNames.length ? '<p class="aka">Also known as ' + esc(c.otherNames.join(", ")) + "</p>" : "";
     // Sections and "bands" follow the creative's treatment (Nov 2026): plain sections on the sand background,
     // and full-width bands with torn top and bottom edges for the About box, the quote and the service provider.
     var storyHtml = '<section class="section story" id="story"><h3>' + esc(s.title) + "</h3>" +
@@ -823,10 +822,11 @@
         '<div><div class="placeholder">Photo</div><p class="caption">' + esc(s.beforeAfter[1]) + "</p></div></div></section>";
     }
 
-    return profileBar(c) +
+    // The name sits in the header, then the phonetics, any other names and the photo; the details follow the photo (client edit).
+    return profileBar(c) + profileIntro(c) +
       storyImage(s, "hero") +
       '<div class="profile-main">' +
-      '<div class="profile-name">' + nameRow(c) + aka +
+      '<div class="profile-name">' +
         factsBlock(commonFacts(c) + fact("Population", "[About 000 people]")) + "</div>" +
       aboutBlock(c) +
       storyHtml +
@@ -843,11 +843,10 @@
       return '<div class="explainer"><h4>' + esc(e.title) + "</h4><p>" + esc(e.body) + "</p>" +
         '<a class="link-arrow" href="#">' + esc(e.link) + icon("arrow-right") + "</a></div>";
     }).join("");
-    var aka = c.otherNames.length ? '<p class="aka">Also known as ' + esc(c.otherNames.join(", ")) + "</p>" : "";
 
-    return profileBar(c) +
+    return profileBar(c) + profileIntro(c) +
       '<div class="profile-main simple">' +
-      '<div class="profile-name">' + nameRow(c) + aka +
+      '<div class="profile-name">' +
         factsBlock(commonFacts(c)) + "</div>" +
       aboutBlock(c) +
       (explainers ? '<div class="section">' + explainers + "</div>" : "") +
@@ -855,12 +854,15 @@
       "</div>";
   }
 
-  // Name with a "hear it said" button. The clip will be a community member saying the name (with permission),
-  // not text-to-speech, which gets Aboriginal names wrong.
-  function nameRow(c) {
-    return '<div class="name-row"><h2 id="profile-title">' + esc(c.name) + "</h2>" +
+  // Under the name (which sits in the profile bar): its phonetic spelling with a "hear it said" button beside it, then any other
+  // names. The clip will be a community member saying the name (with permission), not text-to-speech, which gets Aboriginal names wrong.
+  // Phonetics are respelled in the style Australian media use, stress in capitals. Real ones go in `communityPhonetics` in content.js.
+  function profileIntro(c) {
+    var aka = c.otherNames.length ? '<p class="aka">Also known as ' + esc(c.otherNames.join(", ")) + "</p>" : "";
+    return '<div class="profile-intro"><div class="phonetic-row"><p class="phonetic"><span class="visually-hidden">Pronounced </span>' +
+      esc(C.communityPhonetics[c.id] || C.phoneticPlaceholder) + "</p>" +
       '<button type="button" class="say-name" data-action="say-name" aria-label="Hear how to say ' + esc(c.name) + '">' +
-      icon("sound") + "</button></div>";
+      icon("sound") + "</button></div>" + aka + "</div>";
   }
 
   // The Regional Service Provider follows the region; Traditional Owner groups and languages come from content.js, comma separated.
