@@ -435,14 +435,14 @@ img.hero { width: 100%; border-radius: 0; }
 .layout-classic .explainer h3 { font-size: 15px; }
 
 /* Type scale of the Remote Communities site (remotecommunities.horizonpower.com.au), where the map will live (client edit,
-   2 Dec 2026). Section headings in the profile pane take the site's h4 step: 24/30 weight 500 from 1024px, 20/26 weight 600
+   2 Dec 2026). Section headings in the profile pane take the site's h4 step (with no letter spacing, client edit): 24/30 weight 500 from 1024px, 20/26 weight 600
    from 768px, 18/24 weight 600 below that (the site's own breakpoints). Body text is the site's 16/22 with 2% letter spacing.
    The community name stays 32px. Fact labels and works captions stay at the site's 14px small. The earlier layout keeps its sizes. */
 .panel.profile:not(.layout-classic) .story h3,
 .panel.profile:not(.layout-classic) .section-head h3,
 .panel.profile:not(.layout-classic) .explainer h3,
 .panel.profile:not(.layout-classic) .section h3#nearby-h {
-  font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: .02em;
+  font-size: 24px; line-height: 30px; font-weight: 500;
 }
 @media (max-width: 1023px) {
   .panel.profile:not(.layout-classic) .story h3,
