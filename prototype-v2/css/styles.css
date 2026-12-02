@@ -293,7 +293,6 @@ img.hero { width: 100%; border-radius: 0; }
 .tile.medium { min-height: 72px; }
 .tile[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--white); }
 .tile[aria-pressed="true"] .count, .tile[aria-pressed="true"] .desc { color: var(--white); }
-.show-more { align-self: flex-start; font-size: 14px; font-weight: 600; text-decoration: underline; margin-top: 8px; }
 .select { position: relative; display: flex; height: 48px; }
 .select select {
   flex: 1; appearance: none; border: 1px solid var(--grey-500); border-right: 0;

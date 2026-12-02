@@ -44,7 +44,6 @@
     query: "",
     resultsOpen: false, // whether the search results dropdown is showing
     filters: { region: new Set(), rsp: new Set(), program: new Set(), type: new Set(), status: new Set() },
-    showAllTypes: false,
     openGroups: {},        // which filter groups are expanded (they start folded up)
     expanded: false,       // mobile sheet
   };
@@ -711,8 +710,6 @@
   }
 
   function renderFilters() {
-    var types = state.showAllTypes ? C.workTypes : C.workTypes.slice(0, 5);
-    var hidden = C.workTypes.length - 5;
     var n = matchingCount();
     return '<div class="filters">' +
       '<div class="filters-head"><h2><button type="button" data-action="home" aria-label="Back">' + icon("chevron-left") + "</button>Filters</h2>" +
@@ -725,8 +722,7 @@
         return tile("rsp", r, { count: communities.filter(function (c) { return C.rsps[c.region] === r.id; }).length });
       }).join("")) +
       filterGroup("program", "Program", C.programs.map(function (p) { return tile("program", p, { medium: true }); }).join("")) +
-      filterGroup("type", "Type of work", types.map(function (t) { return tile("type", t); }).join("") +
-        '<button type="button" class="show-more" data-action="more-types">' + (state.showAllTypes ? "Show fewer" : "Show " + hidden + " more") + "</button>") +
+      filterGroup("type", "Type of work", C.workTypes.map(function (t) { return tile("type", t); }).join("")) +
       filterGroup("status", "Status", C.statuses.map(function (s) { return tile("status", s); }).join("")) +
       '<p class="note">Program, type of work and status use sample works from the Figma profiles until the works data arrives.</p>' +
       "</div>" +
@@ -1054,7 +1050,6 @@
       case "reset":
         // The logo returns to the page-load state: no profile, search or filters, and the whole-of-WA view.
         state.query = "";
-        state.showAllTypes = false;
         state.openGroups = {};
         Object.keys(state.filters).forEach(function (k) { state.filters[k].clear(); });
         goHome();
@@ -1075,10 +1070,6 @@
       case "toggle-group":
         var gid = e.target.closest("[data-group]").dataset.group;
         state.openGroups[gid] = !state.openGroups[gid];
-        render({ keepScroll: true });
-        break;
-      case "more-types":
-        state.showAllTypes = !state.showAllTypes;
         render({ keepScroll: true });
         break;
       case "share":
