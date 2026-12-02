@@ -480,6 +480,19 @@ img.hero { width: 100%; border-radius: 0; }
 .contact.rsp { padding: 0 32px 24px; }
 .contact .alert { margin-top: 16px; font-size: 14px; font-weight: 600; line-height: 20px; }
 
+/* Current layout (client edit, 2 Dec 2026): the explainers sit 32px apart (half of the 64px they had), and the nearby communities
+   are a white section with the creative's torn top edge (`edge-top-white.svg`, the unchanged `edge-top.svg` with only its fill changed
+   to white, as the other bands' edges are sand). The earlier layout keeps both as they were. */
+.panel.profile:not(.layout-classic) .section:has(> .explainer) { gap: 0; }
+.panel.profile:not(.layout-classic) .explainer { padding: 16px 0; }
+.panel.profile:not(.layout-classic) .section.nearby-section {
+  position: relative; background: var(--white); margin-top: calc(100% * 32 / 559);
+}
+.panel.profile:not(.layout-classic) .section.nearby-section::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; aspect-ratio: 559 / 32; pointer-events: none;
+  background: url("../images/design/edge-top-white.svg") no-repeat center / 100% 100%; transform: translateY(calc(100% * 0.89 / 32));
+}
+
 /* The nearby communities start 32px down, at every breakpoint (client edit). */
 .section.nearby-section { padding-top: 32px; }
 .section h3#nearby-h { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
