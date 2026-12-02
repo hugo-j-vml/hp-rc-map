@@ -258,8 +258,9 @@ img.hero { width: 100%; border-radius: 0; }
 .filters-head h2 button { display: grid; }
 .filters-head .icon { width: 24px; height: 24px; }
 .text-link { font-size: 14px; font-weight: 500; color: var(--grey-700); text-decoration: underline; }
-.filters-body { flex: 1; padding: 24px 32px; display: flex; flex-direction: column; gap: 12px; }
-.filter-group { display: flex; flex-direction: column; gap: 8px; border: 0; margin: 0; padding: 0; }
+/* Every gap in the filters is 8px (client edit): between groups, between a heading and its options and between options. */
+.filters-body { flex: 1; padding: 24px 32px; display: flex; flex-direction: column; gap: 8px; }
+.filter-group { display: flex; flex-direction: column; gap: 0; border: 0; margin: 0; padding: 0; }
 .filter-group h3 { font-size: inherit; margin: 0; }
 .group-body { display: flex; flex-direction: column; gap: 8px; margin-left: 24px; } /* indented so the options read as children of their heading */
 .group-body[hidden] { display: none; }
@@ -285,7 +286,6 @@ img.hero { width: 100%; border-radius: 0; }
   background: var(--white); color: var(--red); text-align: left;
 }
 .tile:hover { background: var(--red-tint); }
-.tile + .tile { margin-top: 8px; }
 .tile.no-icon { padding-left: 12px; }
 .tile .label { flex: 1; font-weight: 600; line-height: 22px; }
 .tile .count { font-size: 14px; color: var(--red); }

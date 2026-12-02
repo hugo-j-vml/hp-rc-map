@@ -47,6 +47,7 @@ Everything below applies to `prototype-v2/` only; v1 is untouched. Add each chan
 - **No "Show more" in filters (2 Dec 2026, client edit):** opening "Type of work" shows all 10 options at once. The "Show 5 more" / "Show fewer" link, its state (`showAllTypes`), its `more-types` action and the `.show-more` style are gone.
 - **No filters note (2 Dec 2026, client edit):** the "Program, type of work and status use sample works..." line at the bottom of the filters is gone, with its `.note` style. Those filters still run on sample works.
 - **Filters heading in dark red (2 Dec 2026, client edit):** the "Filters" heading (`.filters-head h2` in `styles.css`) is Desert/Dark `#780D02`, the same as the landing heading, and its back chevron follows it.
+- **Even 8px gaps in the filters (2 Dec 2026, client edit):** every gap in the filters pane is 8px: between groups (`.filters-body` gap, was 12px), between an open heading and its first option (`.filter-group` gap removed; the options' 8px top margin does it, was 16px) and between options (the extra `.tile + .tile` margin is gone, so the `.group-body` gap alone gives 8px; it was 16px).
 
 ## Working rules
 
