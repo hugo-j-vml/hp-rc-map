@@ -442,6 +442,8 @@ img.hero { width: 100%; border-radius: 0; }
 .contact .btn-primary:hover { background: var(--red); }
 .contact .btn-secondary { border-color: var(--orange); color: var(--orange); }
 .contact .btn-secondary:hover { border-color: var(--red); color: var(--red); }
+/* The current layout's service provider block: no band, set in line with the details above it. */
+.contact.rsp { padding: 0 32px 24px; }
 .contact .alert { margin-top: 16px; font-size: 14px; font-weight: 600; line-height: 20px; }
 
 /* The nearby communities start 32px down, at every breakpoint (client edit). */
@@ -661,6 +663,7 @@ img.hero { width: 100%; border-radius: 0; }
   .layout-classic .profile-bar { padding: 0 16px; }
   .profile-name, .profile-intro, .section { padding-left: 16px; padding-right: 16px; }
   .about, .contact { padding-left: 16px; padding-right: 16px; }
+  .contact.rsp { padding-left: 16px; padding-right: 16px; }
   /* Slimmer side padding so Call and Email fit on one line at phone widths. */
   .contact .btn-primary { padding-left: 14px; padding-right: 14px; }
   .contact .btn-secondary { padding-left: 12px; padding-right: 12px; }

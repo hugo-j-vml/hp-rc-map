@@ -766,8 +766,20 @@
 
   // The service provider band sits directly under the details (client edit, 2 Dec 2026). The earlier layout option keeps it near
   // the end, above the nearby communities.
-  function contactUp() { return options.classicProfile ? "" : contactBlock(); }
+  function contactUp(c) { return options.classicProfile ? "" : rspBlock(c); }
   function contactDown() { return options.classicProfile ? contactBlock() : ""; }
+
+  // The current layout's service provider block (client edit, 2 Dec 2026): no band or torn edges, set like the details above it
+  // (same sides and label and value styles), showing the community's real Regional Service Provider, with Call, Email and the
+  // emergency line. The "Yarn with them..." text is gone. The earlier layout keeps contactBlock().
+  function rspBlock(c) {
+    var k = C.contact;
+    return '<section class="contact rsp" id="yarn" aria-label="Your local service provider">' +
+      fact("Your local service provider", rspName(c)) +
+      '<div class="buttons"><a class="btn btn-primary" href="tel:">' + icon("call") + "Call " + esc(k.phone) + "</a>" +
+      '<a class="btn btn-secondary" href="mailto:">' + icon("email") + "Email</a></div>" +
+      '<p class="alert">' + esc(k.emergency) + "</p></section>";
+  }
 
   function nearbyList(c, howMany) {
     var near = communities.filter(function (o) { return o.id !== c.id; })
@@ -835,7 +847,7 @@
       '<div class="profile-main">' +
       '<div class="profile-name">' + profileNameRow(c) +
         factsBlock(commonFacts(c) + fact("Population", "[About 000 people]")) + "</div>" +
-      contactUp() +
+      contactUp(c) +
       aboutBlock(c) +
       storyHtml +
       (media ? '<div class="section">' + media + "</div>" : "") +
@@ -856,7 +868,7 @@
       '<div class="profile-main simple">' +
       '<div class="profile-name">' + profileNameRow(c) +
         factsBlock(commonFacts(c)) + "</div>" +
-      contactUp() +
+      contactUp(c) +
       aboutBlock(c) +
       (explainers ? '<div class="section">' + explainers + "</div>" : "") +
       contactDown() + profileFoot(c, 2) +
@@ -900,7 +912,7 @@
   function commonFacts(c) {
     return fact("Traditional Owners", nameList(c, "owners", "[Traditional Owner group]")) +
       fact("Languages spoken", nameList(c, "languages", "[Traditional language]")) +
-      fact("Region", regionsById[c.region].name) + fact("Service provider", rspName(c));
+      fact("Region", regionsById[c.region].name) + (options.classicProfile ? fact("Service provider", rspName(c)) : "");
   }
 
   // The community's key details (region, service provider and so on) sit under its name, above the sand band (client edit).
