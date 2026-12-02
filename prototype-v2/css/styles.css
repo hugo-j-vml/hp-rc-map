@@ -385,7 +385,9 @@ img.hero { width: 100%; border-radius: 0; }
 .section { padding: 24px 32px; display: flex; flex-direction: column; gap: 28px; }
 .section h3 { margin: 0; color: var(--red); line-height: 1.45; }
 .story { gap: 16px; }
-.story h3 { font-size: 22px; font-weight: 700; }
+/* The story headline is the same size as every other h3 in the panel (client edit, 2 Dec 2026); the earlier layout keeps 22px bold. */
+.story h3 { font-size: 18px; font-weight: 600; }
+.layout-classic .story h3 { font-size: 22px; font-weight: 700; }
 .story p { font-size: 16px; line-height: 1.45; }
 /* Link to an HP news article after a story's text: the article title as an underlined text link. */
 .story-article .link-arrow { display: inline; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
