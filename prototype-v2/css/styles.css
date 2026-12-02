@@ -424,7 +424,9 @@ img.hero { width: 100%; border-radius: 0; }
 .work-item.completed .work-icon { filter: brightness(0) invert(1); }
 .work-item strong { display: block; font-size: 16px; font-weight: 600; line-height: normal; }
 .work-item small { display: block; font-size: 14px; line-height: normal; }
-.explainer { padding: 18px 20px; border-radius: var(--radius); display: flex; flex-direction: column; gap: 10px; }
+/* The explainers line up with the sections around them (client edit, 2 Dec 2026); the earlier layout keeps its 20px side padding. */
+.explainer { padding: 18px 0; border-radius: var(--radius); display: flex; flex-direction: column; gap: 10px; }
+.layout-classic .explainer { padding: 18px 20px; }
 .explainer h4 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--red); }
 .explainer p { font-size: 14px; line-height: 1.45; }
 .explainer .link-arrow { gap: 6px; font-size: 14px; line-height: 1.45; color: var(--navy); }
