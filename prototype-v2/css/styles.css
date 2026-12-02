@@ -302,7 +302,6 @@ img.hero { width: 100%; border-radius: 0; }
   width: 48px; display: grid; place-items: center; background: var(--grey-900); color: var(--white);
   border-radius: 0 var(--radius) var(--radius) 0; pointer-events: none;
 }
-.note { font-size: 13px; color: var(--grey-700); }
 .filters-foot {
   position: sticky; bottom: 0;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 12px;

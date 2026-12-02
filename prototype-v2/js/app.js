@@ -724,7 +724,6 @@
       filterGroup("program", "Program", C.programs.map(function (p) { return tile("program", p, { medium: true }); }).join("")) +
       filterGroup("type", "Type of work", C.workTypes.map(function (t) { return tile("type", t); }).join("")) +
       filterGroup("status", "Status", C.statuses.map(function (s) { return tile("status", s); }).join("")) +
-      '<p class="note">Program, type of work and status use sample works from the Figma profiles until the works data arrives.</p>' +
       "</div>" +
       '<div class="filters-foot"><button type="button" class="btn btn-link" data-action="clear">Clear all</button>' +
       '<button type="button" class="btn btn-primary" data-action="home">Show ' + n + " " + (n === 1 ? "community" : "communities") + "</button></div>" +
