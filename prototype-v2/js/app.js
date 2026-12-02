@@ -764,6 +764,11 @@
       '<p class="alert">' + esc(k.emergency) + "</p></section>";
   }
 
+  // The service provider band sits directly under the details (client edit, 2 Dec 2026). The earlier layout option keeps it near
+  // the end, above the nearby communities.
+  function contactUp() { return options.classicProfile ? "" : contactBlock(); }
+  function contactDown() { return options.classicProfile ? contactBlock() : ""; }
+
   function nearbyList(c, howMany) {
     var near = communities.filter(function (o) { return o.id !== c.id; })
       .map(function (o) { return { c: o, km: distanceKm(c, o) }; })
@@ -830,10 +835,11 @@
       '<div class="profile-main">' +
       '<div class="profile-name">' + profileNameRow(c) +
         factsBlock(commonFacts(c) + fact("Population", "[About 000 people]")) + "</div>" +
+      contactUp() +
       aboutBlock(c) +
       storyHtml +
       (media ? '<div class="section">' + media + "</div>" : "") +
-      contactBlock() + profileFoot(c, 3) +
+      contactDown() + profileFoot(c, 3) +
       "</div>";
   }
 
@@ -850,9 +856,10 @@
       '<div class="profile-main simple">' +
       '<div class="profile-name">' + profileNameRow(c) +
         factsBlock(commonFacts(c)) + "</div>" +
+      contactUp() +
       aboutBlock(c) +
       (explainers ? '<div class="section">' + explainers + "</div>" : "") +
-      contactBlock() + profileFoot(c, 2) +
+      contactDown() + profileFoot(c, 2) +
       "</div>";
   }
 
