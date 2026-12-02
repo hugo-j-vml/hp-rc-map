@@ -774,8 +774,8 @@
   // emergency line. The "Yarn with them..." text is gone. The earlier layout keeps contactBlock().
   function rspBlock(c) {
     var k = C.contact;
-    return '<section class="contact rsp" id="yarn" aria-label="Your local service provider">' +
-      fact("Your local service provider", rspName(c)) +
+    return '<section class="contact rsp" id="yarn" aria-label="Regional Service Provider">' +
+      fact("Regional Service Provider", rspName(c)) +
       '<div class="buttons"><a class="btn btn-primary" href="tel:">' + icon("call") + "Call " + esc(k.phone) + "</a>" +
       '<a class="btn btn-secondary" href="mailto:">' + icon("email") + "Email</a></div>" +
       '<p class="alert">' + esc(k.emergency) + "</p></section>";
