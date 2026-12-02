@@ -783,7 +783,9 @@
   }
 
   function profileBar(c) {
-    return '<div class="profile-bar"><h2 id="profile-title">' + esc(c.name) + '</h2><div class="actions"><button type="button" data-action="share" aria-label="Share ' + esc(c.name) + '">' + icon("share") + "</button>" +
+    // The earlier layout (option) keeps the name below the photo, so its bar holds only the buttons.
+    var title = options.classicProfile ? "" : '<h2 id="profile-title">' + esc(c.name) + "</h2>";
+    return '<div class="profile-bar">' + title + '<div class="actions"><button type="button" data-action="share" aria-label="Share ' + esc(c.name) + '">' + icon("share") + "</button>" +
       '<button type="button" data-action="close" aria-label="Close">' + icon("close") + "</button></div></div>";
   }
 
@@ -826,7 +828,7 @@
     return profileBar(c) + profileIntro(c) +
       storyImage(s, "hero") +
       '<div class="profile-main">' +
-      '<div class="profile-name">' +
+      '<div class="profile-name">' + profileNameRow(c) +
         factsBlock(commonFacts(c) + fact("Population", "[About 000 people]")) + "</div>" +
       aboutBlock(c) +
       storyHtml +
@@ -846,7 +848,7 @@
 
     return profileBar(c) + profileIntro(c) +
       '<div class="profile-main simple">' +
-      '<div class="profile-name">' +
+      '<div class="profile-name">' + profileNameRow(c) +
         factsBlock(commonFacts(c)) + "</div>" +
       aboutBlock(c) +
       (explainers ? '<div class="section">' + explainers + "</div>" : "") +
@@ -858,11 +860,22 @@
   // names. The clip will be a community member saying the name (with permission), not text-to-speech, which gets Aboriginal names wrong.
   // Phonetics are respelled in the style Australian media use, stress in capitals. Real ones go in `communityPhonetics` in content.js.
   function profileIntro(c) {
+    if (options.classicProfile) return ""; // the earlier layout puts the name, button and other names below the photo instead
     var aka = c.otherNames.length ? '<p class="aka">Also known as ' + esc(c.otherNames.join(", ")) + "</p>" : "";
     return '<div class="profile-intro"><div class="phonetic-row"><p class="phonetic"><span class="visually-hidden">Pronounced </span>' +
       esc(C.communityPhonetics[c.id] || C.phoneticPlaceholder) + "</p>" +
       '<button type="button" class="say-name" data-action="say-name" aria-label="Hear how to say ' + esc(c.name) + '">' +
       icon("sound") + "</button></div>" + aka + "</div>";
+  }
+
+  // The earlier layout (the "Content pane layout variant" option): the name with its hear-it button and any other names sit
+  // below the photo, in the same block as the details, with no phonetics, and the bar sticks. Returns "" in the current layout.
+  function profileNameRow(c) {
+    if (!options.classicProfile) return "";
+    var aka = c.otherNames.length ? '<p class="aka">Also known as ' + esc(c.otherNames.join(", ")) + "</p>" : "";
+    return '<div class="name-row"><h2 id="profile-title">' + esc(c.name) + "</h2>" +
+      '<button type="button" class="say-name" data-action="say-name" aria-label="Hear how to say ' + esc(c.name) + '">' +
+      icon("sound") + "</button></div>" + aka;
   }
 
   // The Regional Service Provider follows the region; Traditional Owner groups and languages come from content.js, comma separated.
@@ -1155,6 +1168,8 @@
       description: "Gives each service area its own flat colour with no borders: a pale green Kimberley, pale teal Pilbara, pale yellow Gascoyne/Mid West and pale blue Esperance/Goldfields.", initial: false },
     { id: "rcPalette", label: "RC palette colours",
       description: "Gives each service area a strong flat colour from the RC palette: sage green Kimberley, yellow Pilbara, orange Gascoyne/Mid West and bush green Esperance/Goldfields.", initial: false },
+    { id: "classicProfile", label: "Content pane layout variant",
+      description: "Switches profiles to the earlier layout: a header that stays put, with the name under the photo and no phonetics.", initial: false },
   ];
   var OPTIONS_KEY = "rcm-prototype-options";
   el.options = document.getElementById("options");
@@ -1204,6 +1219,7 @@
     if (e.target.checked && id === "regionColours") options.rcPalette = false;
     saveOptions();
     applyOptions();
+    if (id === "classicProfile" && state.view === "profile") render(); // the profile's markup differs between layouts
     renderOptions();
     var again = el.options.querySelector('[data-option="' + id + '"]');
     if (again) again.focus();
@@ -1231,6 +1247,7 @@
     document.getElementById("map").classList.toggle("region-colours", pale || palette); // the sea changes colour too
     el.stage.classList.toggle("rc-palette", palette);
     document.getElementById("map").classList.toggle("rc-palette", palette);
+    el.panel.classList.toggle("layout-classic", !!options.classicProfile);
   }
 
   // ---------- Start ----------

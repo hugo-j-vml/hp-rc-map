@@ -348,6 +348,18 @@ img.hero { width: 100%; border-radius: 0; }
 .say-name.playing { background: var(--red); color: var(--white); }
 .profile-intro .aka { margin-top: 2px; font-size: 15px; line-height: 1.45; color: var(--navy); }
 
+/* The earlier layout (option "Content pane layout variant", class on the panel): a bar that sticks with only Share and Close, and the
+   name, button and other names below the photo. */
+.layout-classic .profile-bar {
+  position: sticky; top: 0; z-index: 2; align-items: center; justify-content: flex-end;
+  height: 48px; min-height: 0; padding: 14px 16px 14px 32px;
+}
+.layout-classic .profile-bar .actions { margin-top: 0; }
+.profile-name h2 { font-size: 32px; font-weight: 700; line-height: 1.45; color: var(--red); }
+.name-row { display: flex; align-items: center; gap: 8px; }
+.profile-name .aka { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--navy); }
+.profile-main.simple .profile-name .aka { line-height: normal; }
+
 /* Bands: full-width sand blocks with the creative's torn top and bottom edges (the design's "Intersect" shapes, exported as
    SVG). The edges keep their shape and scale with the panel width; the plain block between them grows with the content. */
 .band {
@@ -646,6 +658,7 @@ img.hero { width: 100%; border-radius: 0; }
 @media (max-width: 600px) {
   .home { --pad: 16px; }
   .profile-bar { padding: 16px 16px 0; }
+  .layout-classic .profile-bar { padding: 0 16px; }
   .profile-name, .profile-intro, .section { padding-left: 16px; padding-right: 16px; }
   .about, .contact { padding-left: 16px; padding-right: 16px; }
   /* Slimmer side padding so Call and Email fit on one line at phone widths. */

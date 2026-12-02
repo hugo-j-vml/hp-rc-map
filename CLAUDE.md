@@ -147,7 +147,7 @@ To add an option:
 3. React to changes in `applyOptions()`.
 4. Document it in the README.
 
-Current options in version 2: `regionColours` and `rcPalette` (map colour alternatives). Version 2 no longer has the `ngLands` option (NG lands region drawing): the client doesn't think the region drawing needs to change, so Esperance/Goldfields stays as the poster draws it (the alternative shapes are still in `outline.js` and the hidden second drawing is still built, in case it's wanted again). Version 1 keeps its option. Floating story cards, pinned cards and progress bars were removed after client review (Nov 2026); they're in the git history if needed again.
+Current options in version 2: `regionColours` and `rcPalette` (map colour alternatives), and `classicProfile` ("Content pane layout variant", off by default, `?classicProfile=1`: on brings back the layout from before 2 Dec 2026, with a sticky bar of only Share and Close, the name row with its hear button and "Also known as" below the photo, and no phonetics; `profileNameRow()` and the `.layout-classic` class on the panel in `styles.css`; toggling it re-renders an open profile). Version 2 no longer has the `ngLands` option (NG lands region drawing): the client doesn't think the region drawing needs to change, so Esperance/Goldfields stays as the poster draws it (the alternative shapes are still in `outline.js` and the hidden second drawing is still built, in case it's wanted again). Version 1 keeps its option. Floating story cards, pinned cards and progress bars were removed after client review (Nov 2026); they're in the git history if needed again.
 
 ## Regression checklist (before each push)
 
