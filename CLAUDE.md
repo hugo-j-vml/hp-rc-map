@@ -42,6 +42,7 @@ Everything below applies to `prototype-v2/` only; v1 is untouched. Add each chan
 
 ## Working rules
 
+- **Leave the earlier content pane layout alone (client edit, 2 Dec 2026).** The "Content pane layout variant" option (`classicProfile`) keeps the profile layout from before the name moved into the header. From now on, profile changes apply to the current layout only (option off); don't touch `profileNameRow()`, the `.layout-classic` rules or the other classic-only markup and styles unless asked. If a change would break the earlier layout (shared markup or CSS), keep it scoped so the earlier one looks exactly as it does now.
 - **Commit titles say what changed, in 50 characters or fewer,** e.g. "Remove All communities link from profiles". The GitHub Actions list truncates longer titles, which looks untidy; put detail in the commit body. Don't start every title with the same prefix: they become impossible to tell apart in the history.
 - **Commit and push straight to `main`.** No feature branches or PRs unless asked. Every push to `main` updates the live site: https://hugo-j-vml.github.io/hp-rc-map/ (GitHub Pages, deployed by `.github/workflows/pages.yml`, so each run in the Actions tab is titled with its commit message. The root `index.html` is the launch page).
 - **UK English and Australian dollars** in all copy and docs.
