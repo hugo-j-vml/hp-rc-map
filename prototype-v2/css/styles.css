@@ -338,7 +338,7 @@ img.hero { width: 100%; border-radius: 0; }
 .profile-intro { padding: 0 32px 24px; color: var(--navy); }
 .profile-intro:has(+ .profile-main.simple) { padding-bottom: 0; }
 .phonetic-row { display: flex; align-items: center; gap: 8px; }
-.phonetic { font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: .02em; color: var(--navy); }
+.phonetic { font-size: 16px; line-height: 24px; font-weight: 400; color: var(--navy); }
 .say-name {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   width: 40px; height: 40px; border-radius: 20px; color: #212121;
@@ -436,7 +436,7 @@ img.hero { width: 100%; border-radius: 0; }
 
 /* Type scale of the Remote Communities site (remotecommunities.horizonpower.com.au), where the map will live (client edit,
    2 Dec 2026). Section headings in the profile pane take the site's h4 step (with no letter spacing, client edit): 24/30 weight 500 from 1024px, 20/26 weight 600
-   from 768px, 18/24 weight 600 below that (the site's own breakpoints). Body text is the site's 16/22 with 2% letter spacing.
+   from 768px, 18/24 weight 600 below that (the site's own breakpoints). Body text is the site's 16/22, without its 2% letter spacing (client edit: no extra letter spacing in the pane).
    The community name stays 32px. Fact labels and works captions stay at the site's 14px small. The earlier layout keeps its sizes. */
 .panel.profile:not(.layout-classic) .story h3,
 .panel.profile:not(.layout-classic) .section-head h3,
@@ -459,7 +459,7 @@ img.hero { width: 100%; border-radius: 0; }
 .panel.profile:not(.layout-classic) .story p,
 .panel.profile:not(.layout-classic) .explainer p,
 .panel.profile:not(.layout-classic) .explainer .link-arrow,
-.panel.profile:not(.layout-classic) .profile-intro .aka { font-size: 16px; line-height: 22px; letter-spacing: .02em; }
+.panel.profile:not(.layout-classic) .profile-intro .aka { font-size: 16px; line-height: 22px; }
 .explainer p { font-size: 14px; line-height: 1.45; }
 .explainer .link-arrow { gap: 6px; font-size: 14px; line-height: 1.45; color: var(--navy); }
 .explainer .link-arrow .icon { width: 16px; height: 16px; stroke-width: 2.5; }
