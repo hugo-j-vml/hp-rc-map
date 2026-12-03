@@ -50,6 +50,7 @@ Everything below applies to `prototype-v2/` only; v1 is untouched. Add each chan
 - **Even 8px gaps in the filters (2 Dec 2026, client edit):** every gap in the filters pane is 8px: between groups (`.filters-body` gap, was 12px), between an open heading and its first option (`.filter-group` gap removed; the options' 8px top margin does it, was 16px) and between options (the extra `.tile + .tile` margin is gone, so the `.group-body` gap alone gives 8px; it was 16px).
 - **Filter options all one size (2 Dec 2026, client edit):** the Program options' icons are 32px like Type of work's (they were 48px, a `medium` tile with a 72px minimum). Tiles are 56px high, or as tall as their description needs (Program has a description line, so those run 68px, 90px for the two-line one). The `medium` option and `.tile.medium` are gone.
 - **Placeholder icons in Type of work (3 Dec 2026, client edit):** options with no icon yet (Waste tanks, Engines, Transformers, PVC replacement) show a dashed box with a cross (`#i-placeholder` in the sprite in `index.html`; `tile()` in `app.js`) at the 32px icon size, so every label lines up. Swap in real icons when the creative supplies them.
+- **Selected pill text centred (3 Dec 2026, client edit):** the "N selected" pill's text sits 1px lower (`.group-toggle .count` padding `2px 10px 0`, was `1px 10px`); the pill is the same height.
 
 ## Working rules
 
