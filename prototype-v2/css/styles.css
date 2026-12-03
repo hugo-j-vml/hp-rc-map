@@ -419,6 +419,8 @@ img.hero { width: 100%; border-radius: 0; }
 .work-item.completed { background: var(--red); color: var(--white); }
 .work-item.in-progress { background: var(--red-tint); color: var(--red); padding: 11px 15px; border: 1px solid var(--red); }
 .work-item.planned { color: var(--red); padding: 11px 15px; border: 1px solid var(--red-mid); }
+/* Works under way are Desert/Light with dark red text (client edit); the earlier layout keeps the pale fill */
+.panel.profile:not(.layout-classic) .work-item.in-progress { background: #f2b63e; }
 .work-art { flex-shrink: 0; width: 40px; height: 40px; display: grid; place-items: center; }
 .work-art .icon, .work-icon { width: 40px; height: 40px; stroke-width: 1.667; }
 .work-icon { display: block; }
