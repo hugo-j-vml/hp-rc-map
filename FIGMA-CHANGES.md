@@ -173,3 +173,4 @@ The landing Filters button is Core/Navy `#001E3C` (2px outline, text and count b
 - **Explainer spacing and white nearby section:** explainers are 32px apart (they were 64px). "Nearby communities" is a white section with the torn top edge (`edge-top.svg` with its fill changed to white, `edge-top-white.svg`) above it. There is no bottom edge: the white carries on down to the base plate (64px of white above it, and the no-backing plate artwork so no sand shows). The earlier layout option is unchanged.
 - **Filters have no show more:** opening Type of work lists all 10 options; the "Show 5 more" / "Show fewer" link is removed.
 - **Filter options one size:** Program options' icons are 32px like Type of work's (were 48px); the 72px minimum height is gone, so tiles are 56px or as tall as their description needs.
+- **Type of work placeholders:** options without an icon show a dashed crossed box (32px) in the icon's place so labels line up.

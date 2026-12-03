@@ -692,7 +692,8 @@
   function tile(group, item, opts) {
     opts = opts || {};
     var pressed = state.filters[group].has(item.id);
-    var iconHtml = item.icon ? icon(item.icon) : "";
+    // A Type of work option with no artwork yet shows a crossed, dashed box so the labels still line up.
+    var iconHtml = item.icon ? icon(item.icon) : group === "type" ? icon("placeholder") : "";
     return '<button type="button" class="tile' + (iconHtml ? "" : " no-icon") + '" aria-pressed="' + pressed +
       '" data-filter="' + group + '" data-value="' + item.id + '">' + iconHtml +
       '<span class="label">' + esc(item.name) + (item.description ? '<span class="desc">' + esc(item.description) + "</span>" : "") + "</span>" +
