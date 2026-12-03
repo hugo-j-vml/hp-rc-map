@@ -536,6 +536,14 @@ img.hero { width: 100%; border-radius: 0; }
 .map-stage.rc-palette .region-goldfields { fill: #4c6a48; } /* Bush / Mid 1 */
 /* Esperance/Goldfields is dark in this palette, so its name goes white. */
 .map.rc-palette .region-label-goldfields { color: #fff; text-shadow: none; }
+/* Option "Custom map colours": the pickers set these variables (see applyOptions() in app.js). */
+.map.custom-map { background: var(--cm-sea); }
+.map-stage.custom-map .state { fill: var(--cm-swis); }
+.map-stage.custom-map .region { stroke: var(--cm-stroke); stroke-width: var(--cm-weight); }
+.map-stage.custom-map .region-kimberley { fill: var(--cm-kimberley); }
+.map-stage.custom-map .region-pilbara { fill: var(--cm-pilbara); }
+.map-stage.custom-map .region-gascoyne { fill: var(--cm-gascoyne); }
+.map-stage.custom-map .region-goldfields { fill: var(--cm-goldfields); }
 /* 3px centred on the edge and clipped to the state leaves the design's 1.5px stroke on the inside. */
 .map-stage .state-edge { fill: none; stroke: var(--navy); stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-width: 3; }
 .map-labels { position: absolute; inset: 0; pointer-events: none; }
@@ -736,11 +744,12 @@ img.hero { width: 100%; border-radius: 0; }
 
 /* ---------- Prototype options panel (Shift + O) ---------- */
 .options {
-  position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 320px;
+  position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 420px; max-height: calc(100vh - 32px); overflow-y: auto;
   background: #000; color: var(--white); border-radius: 8px; padding: 16px 20px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .3); font-size: 14px;
 }
 .options[hidden] { display: none; }
+@media (min-width: 901px) { .options.map-editing { right: auto; left: 16px; } } /* with the colour pickers open, sit over the side panel rather than the map */
 .options :focus-visible { outline-color: var(--white); }
 .options-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .options-head h2 { font-size: 16px; font-weight: 600; }
@@ -766,6 +775,15 @@ img.hero { width: 100%; border-radius: 0; }
 .option-row input:checked + .switch { background: var(--white); }
 .option-row input:checked + .switch::after { transform: translateX(16px); background: #000; }
 .option-row input:focus-visible + .switch { outline: 2px solid var(--white); outline-offset: 2px; }
+.map-style { padding: 12px 0; border-top: 1px solid #333; }
+.map-style-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.map-style-head button { border: 1px solid var(--white); border-radius: var(--radius); padding: 4px 10px; font-size: 12px; font-weight: 600; color: var(--white); }
+.ms-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 0; }
+.ms-pick { display: flex; align-items: center; gap: 8px; }
+.ms-row input { font: inherit; color: var(--white); background: #1c1c1c; border: 1px solid #555; border-radius: 4px; }
+.ms-hex { width: 84px; padding: 4px 8px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; text-transform: lowercase; }
+.ms-row input[type="color"] { width: 44px; height: 32px; padding: 2px; cursor: pointer; background: #1c1c1c; }
+.ms-row input[type="number"] { width: 84px; padding: 4px 8px; font-size: 14px; color-scheme: dark; }
 .options-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid #333; }
 .options-foot button { border: 1px solid var(--white); border-radius: var(--radius); padding: 8px 12px; font-size: 13px; font-weight: 600; color: var(--white); }
 .options-foot small { font-size: 12px; color: #8a8a8a; text-align: right; }

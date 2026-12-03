@@ -1180,12 +1180,47 @@
       description: "Gives each service area its own flat colour with no borders: a pale green Kimberley, pale teal Pilbara, pale yellow Gascoyne/Mid West and pale blue Esperance/Goldfields.", initial: false },
     { id: "rcPalette", label: "RC palette colours",
       description: "Gives each service area a strong flat colour from the RC palette: sage green Kimberley, yellow Pilbara, orange Gascoyne/Mid West and bush green Esperance/Goldfields.", initial: false },
+    { id: "customMap", label: "Custom map colours",
+      description: "Opens colour pickers for each service area's fill, the outline colour and weight, the blank area and the sea, so colours can be tried live. Takes over from the two colour options above.", initial: false },
     { id: "classicProfile", label: "Content pane layout variant",
       description: "Switches profiles to the earlier layout: a header that stays put, with the name under the photo and no phonetics.", initial: false },
   ];
   var OPTIONS_KEY = "rcm-prototype-options";
   el.options = document.getElementById("options");
   var options = loadOptions();
+
+  // Custom map colours (option "Custom map colours"): the values the pickers set. They start from today's default look.
+  var MAP_STYLE_KEY = "rcm-map-style";
+  var MAP_STYLE = [
+    { id: "kimberley", label: "Kimberley fill", type: "color", def: "#eae7e2" },
+    { id: "pilbara", label: "Pilbara fill", type: "color", def: "#f2f0ec" },
+    { id: "gascoyne", label: "Gascoyne/Mid West fill", type: "color", def: "#f7f6f4" },
+    { id: "goldfields", label: "Esperance/Goldfields fill", type: "color", def: "#f2f0ec" },
+    { id: "stroke", label: "Outline colour", type: "color", def: "#d9d3ca" },
+    { id: "weight", label: "Outline weight (px)", type: "number", def: 2 },
+    { id: "swis", label: "Blank area (South West)", type: "color", def: "#fbfbfa" },
+    { id: "sea", label: "Sea", type: "color", def: "#e3ebf7" }
+  ];
+  var mapStyle = loadMapStyle();
+  function loadMapStyle() {
+    var out = {}, saved = {};
+    try { saved = JSON.parse(localStorage.getItem(MAP_STYLE_KEY)) || {}; } catch (err) { /* storage unavailable */ }
+    var params = new URLSearchParams(location.search);
+    MAP_STYLE.forEach(function (m) {
+      var v = params.has("m_" + m.id) ? params.get("m_" + m.id) : saved[m.id];
+      if (m.type === "color") {
+        if (params.has("m_" + m.id) && /^[0-9a-f]{6}$/i.test(v)) v = "#" + v; // links carry hex without the #
+        out[m.id] = /^#[0-9a-f]{6}$/i.test(v || "") ? v.toLowerCase() : m.def;
+      } else {
+        v = parseFloat(v);
+        out[m.id] = isFinite(v) && v >= 0 && v <= 12 ? v : m.def;
+      }
+    });
+    return out;
+  }
+  function saveMapStyle() {
+    try { localStorage.setItem(MAP_STYLE_KEY, JSON.stringify(mapStyle)); } catch (err) { /* storage unavailable */ }
+  }
 
   function loadOptions() {
     var out = {};
@@ -1201,6 +1236,7 @@
   function optionsLink() {
     var url = new URL(location.href);
     OPTIONS.forEach(function (o) { url.searchParams.set(o.id, options[o.id] ? "1" : "0"); });
+    if (options.customMap) MAP_STYLE.forEach(function (m) { url.searchParams.set("m_" + m.id, m.type === "color" ? mapStyle[m.id].slice(1) : String(mapStyle[m.id])); });
     return url.toString();
   }
 
@@ -1214,7 +1250,19 @@
         return '<li><label class="option-row' + (off ? " disabled" : "") + '"><span class="option-text"><strong>' + esc(o.label) + "</strong><small>" + esc(o.description) + "</small></span>" +
           '<input type="checkbox" role="switch" data-option="' + o.id + '"' + (options[o.id] ? " checked" : "") + (off ? " disabled" : "") + '><span class="switch" aria-hidden="true"></span></label></li>';
       }).join("") + "</ul>" +
+      (options.customMap ? mapStyleHtml() : "") +
       '<div class="options-foot"><button type="button" data-options="copy">Copy link with these options</button><small>Shift + O to show or hide</small></div>';
+  }
+  function mapStyleHtml() {
+    return '<div class="map-style"><div class="map-style-head"><strong>Map colours</strong><button type="button" data-options="reset-map">Reset</button></div>' +
+      MAP_STYLE.map(function (m) {
+        var v = mapStyle[m.id];
+        if (m.type === "number") {
+          return '<label class="ms-row"><span>' + m.label + '</span><input type="number" data-mapstyle="' + m.id + '" min="0" max="12" step="0.5" value="' + v + '"></label>';
+        }
+        return '<label class="ms-row"><span>' + m.label + '</span><span class="ms-pick"><input type="text" class="ms-hex" data-mapstyle-hex="' + m.id + '" value="' + v + '" maxlength="7" spellcheck="false" aria-label="' + m.label + ' hex code">' +
+          '<input type="color" data-mapstyle="' + m.id + '" value="' + v + '"></span></label>';
+      }).join("") + "</div>";
   }
   function toggleOptions(show) {
     show = show === undefined ? el.options.hidden : show;
@@ -1227,8 +1275,9 @@
     if (!id) return;
     options[id] = e.target.checked;
     // The two colour options are alternatives: turning one on turns the other off.
-    if (e.target.checked && id === "rcPalette") options.regionColours = false;
-    if (e.target.checked && id === "regionColours") options.rcPalette = false;
+    if (e.target.checked && id === "rcPalette") { options.regionColours = false; options.customMap = false; }
+    if (e.target.checked && id === "regionColours") { options.rcPalette = false; options.customMap = false; }
+    if (e.target.checked && id === "customMap") { options.rcPalette = false; options.regionColours = false; }
     saveOptions();
     applyOptions();
     if (id === "classicProfile" && state.view === "profile") render(); // the profile's markup differs between layouts
@@ -1236,9 +1285,34 @@
     var again = el.options.querySelector('[data-option="' + id + '"]');
     if (again) again.focus();
   });
+  // Pickers, hex boxes and the weight box apply live as they change, without redrawing the panel (which would drop focus).
+  el.options.addEventListener("input", function (e) {
+    var id = e.target.dataset.mapstyle || e.target.dataset.mapstyleHex;
+    if (!id) return;
+    var m = MAP_STYLE.filter(function (x) { return x.id === id; })[0], v = e.target.value.trim();
+    if (m.type === "color") {
+      if (v.charAt(0) !== "#") v = "#" + v;
+      if (!/^#[0-9a-f]{6}$/i.test(v)) return; // wait until the hex code is complete
+      v = v.toLowerCase();
+      var other = el.options.querySelector(e.target.dataset.mapstyle ? '[data-mapstyle-hex="' + id + '"]' : '[data-mapstyle="' + id + '"]');
+      if (other && other !== e.target) other.value = v;
+    } else {
+      v = parseFloat(v);
+      if (!isFinite(v) || v < 0 || v > 12) return;
+    }
+    mapStyle[id] = v;
+    saveMapStyle();
+    applyOptions();
+  });
   el.options.addEventListener("click", function (e) {
     var t = e.target.closest("[data-options]");
     if (!t) return;
+    if (t.dataset.options === "reset-map") {
+      MAP_STYLE.forEach(function (m) { mapStyle[m.id] = m.def; });
+      saveMapStyle();
+      applyOptions();
+      renderOptions();
+    }
     if (t.dataset.options === "close") toggleOptions(false);
     if (t.dataset.options === "copy") {
       var link = optionsLink();
@@ -1254,7 +1328,18 @@
   function applyOptions() {
     showRegionVariant();
     // The two colour options are alternatives; if both are somehow on (e.g. from a link), the RC palette wins.
-    var palette = !!options.rcPalette, pale = !!options.regionColours && !palette;
+    // Custom map colours beat the two presets; the pickers set CSS variables on the map and the stage.
+    var custom = !!options.customMap;
+    var palette = !custom && !!options.rcPalette, pale = !custom && !!options.regionColours && !palette;
+    var mapEl = document.getElementById("map");
+    el.options.classList.toggle("map-editing", custom); // moves the panel off the map so the colours can be judged
+    el.stage.classList.toggle("custom-map", custom);
+    mapEl.classList.toggle("custom-map", custom);
+    MAP_STYLE.forEach(function (m) {
+      var val = m.type === "number" ? mapStyle[m.id] + "px" : mapStyle[m.id];
+      if (custom) { el.stage.style.setProperty("--cm-" + m.id, val); mapEl.style.setProperty("--cm-" + m.id, val); }
+      else { el.stage.style.removeProperty("--cm-" + m.id); mapEl.style.removeProperty("--cm-" + m.id); }
+    });
     el.stage.classList.toggle("region-colours", pale);
     document.getElementById("map").classList.toggle("region-colours", pale || palette); // the sea changes colour too
     el.stage.classList.toggle("rc-palette", palette);
