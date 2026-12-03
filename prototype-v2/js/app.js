@@ -692,8 +692,8 @@
   function tile(group, item, opts) {
     opts = opts || {};
     var pressed = state.filters[group].has(item.id);
-    var iconHtml = item.icon ? icon(item.icon, opts.medium ? "icon-48" : "") : "";
-    return '<button type="button" class="tile' + (opts.medium ? " medium" : "") + (iconHtml ? "" : " no-icon") + '" aria-pressed="' + pressed +
+    var iconHtml = item.icon ? icon(item.icon) : "";
+    return '<button type="button" class="tile' + (iconHtml ? "" : " no-icon") + '" aria-pressed="' + pressed +
       '" data-filter="' + group + '" data-value="' + item.id + '">' + iconHtml +
       '<span class="label">' + esc(item.name) + (item.description ? '<span class="desc">' + esc(item.description) + "</span>" : "") + "</span>" +
       (opts.count != null ? '<span class="count">' + opts.count + "</span>" : "") + "</button>";
@@ -721,7 +721,7 @@
       filterGroup("rsp", "Service provider", C.rspList.map(function (r) {
         return tile("rsp", r, { count: communities.filter(function (c) { return C.rsps[c.region] === r.id; }).length });
       }).join("")) +
-      filterGroup("program", "Program", C.programs.map(function (p) { return tile("program", p, { medium: true }); }).join("")) +
+      filterGroup("program", "Program", C.programs.map(function (p) { return tile("program", p); }).join("")) +
       filterGroup("type", "Type of work", C.workTypes.map(function (t) { return tile("type", t); }).join("")) +
       filterGroup("status", "Status", C.statuses.map(function (s) { return tile("status", s); }).join("")) +
       "</div>" +

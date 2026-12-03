@@ -290,7 +290,6 @@ img.hero { width: 100%; border-radius: 0; }
 .tile .label { flex: 1; font-weight: 600; line-height: 22px; }
 .tile .count { font-size: 14px; color: var(--red); }
 .tile .desc { display: block; font-weight: 400; font-size: 14px; line-height: 20px; color: var(--red); margin-top: 2px; }
-.tile.medium { min-height: 72px; }
 .tile[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--white); }
 .tile[aria-pressed="true"] .count, .tile[aria-pressed="true"] .desc { color: var(--white); }
 .select { position: relative; display: flex; height: 48px; }
