@@ -1190,22 +1190,22 @@
   // Custom map colours (option "Custom map colours"): the values the pickers set. They start from today's default look.
   var MAP_STYLE_KEY = "rcm-map-style";
   var MAP_STYLE = [
-    { id: "kimberley", group: "Service areas", label: "Kimberley fill", type: "color", def: "#eae7e2" },
-    { id: "pilbara", label: "Pilbara fill", type: "color", def: "#f2f0ec" },
-    { id: "gascoyne", label: "Gascoyne/Mid West fill", type: "color", def: "#f7f6f4" },
-    { id: "goldfields", label: "Esperance/Goldfields fill", type: "color", def: "#f2f0ec" },
+    { id: "kimberley", group: "Service areas", label: "Kimberley fill", type: "color", def: "#78140a" },
+    { id: "pilbara", label: "Pilbara fill", type: "color", def: "#ef7b3f" },
+    { id: "gascoyne", label: "Gascoyne/Mid West fill", type: "color", def: "#ef7b3f" },
+    { id: "goldfields", label: "Esperance/Goldfields fill", type: "color", def: "#62a2af" },
     { id: "stroke", label: "Outline colour", type: "color", def: "#d9d3ca" },
-    { id: "weight", label: "Outline weight (px)", type: "number", def: 2 },
-    { id: "swis", label: "Blank area (South West)", type: "color", def: "#fbfbfa" },
+    { id: "weight", label: "Outline weight (px)", type: "number", def: 1 },
+    { id: "swis", label: "Blank area (South West)", type: "color", def: "#dee0d8" },
     { id: "sea", label: "Sea", type: "color", def: "#e3ebf7" },
-    { id: "rlabel", group: "Region names", label: "Text colour", type: "color", def: "#780d02" },
-    { id: "rlabelOn", label: "Outline", type: "switch", def: true },
-    { id: "rlabelOutline", label: "Outline colour", type: "color", def: "#ffffff" },
-    { id: "rlabelWeight", label: "Outline weight (px)", type: "number", def: 1 },
-    { id: "nlabel", group: "Community names", label: "Text colour", type: "color", def: "#001e3c" },
-    { id: "nlabelOn", label: "Outline", type: "switch", def: true },
+    { id: "rlabel", group: "Region names", label: "Text colour", type: "color", def: "#ffffff" },
+    { id: "rlabelOn", label: "Outline", type: "switch", def: false },
+    { id: "rlabelOutline", label: "Outline colour", type: "color", def: "#78140b" },
+    { id: "rlabelWeight", label: "Outline weight (px)", type: "number", def: 0 },
+    { id: "nlabel", group: "Community names", label: "Text colour", type: "color", def: "#dbdbdb" },
+    { id: "nlabelOn", label: "Outline", type: "switch", def: false },
     { id: "nlabelOutline", label: "Outline colour", type: "color", def: "#ffffff" },
-    { id: "nlabelWeight", label: "Outline weight (px)", type: "number", def: 1 }
+    { id: "nlabelWeight", label: "Outline weight (px)", type: "number", def: 0 }
   ];
   var mapStyle = loadMapStyle();
   function loadMapStyle() {
