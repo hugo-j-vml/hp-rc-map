@@ -206,7 +206,7 @@ a { color: inherit; }
 /* ---------- Home panel ---------- */
 /* Plain block layout with a margin-top on each part (no flex gap), so each space can be tuned on its own: h1 → intro 12px,
    intro → search 20px, search → stories 20px (the torn edge's height is added on top of that). */
-.home { --pad: 32px; padding: 32px var(--pad) 0; }
+.home { --pad: 32px; padding: 32px var(--pad) 0; display: flex; flex-direction: column; }
 .home h1 { font-size: 32px; font-weight: 700; line-height: 1.3; color: var(--red); } /* the profile name's colour */
 .home .intro { font-size: 15px; color: var(--grey-700); margin-top: 12px; }
 .home .search { margin-top: 20px; }
@@ -229,7 +229,7 @@ a { color: inherit; }
    (client edit), then the band runs to the bottom of the panel with no bottom edge. The panel above stays white. */
 .stories { display: flex; flex-direction: column; }
 .home .stories.band {
-  margin: calc(20px + (100% + 2 * var(--pad)) * 32 / 559) calc(-1 * var(--pad)) 0;
+  flex: 1; margin: calc(20px + (100% + 2 * var(--pad)) * 32 / 559) calc(-1 * var(--pad)) 0;
   padding: 0 var(--pad); /* no extra space under the last card: its own 20px and the plate's 16px halve the old gap (client edit) */
 }
 .home .stories.band::after { display: none; }
@@ -732,17 +732,18 @@ img.hero { width: 100%; border-radius: 0; }
 }
 
 /* The creative's base plate (Figma 166:10023) over a solid desert/dark bar with "Back to top", at the panel's width only. */
-.base-plate { margin-top: 64px; }
-/* When the content is shorter than the panel, the plate's red bar grows to reach the bottom, so there is no gap under it and no
-   needless scrolling (client edit). */
+.base-plate { padding-top: 64px; } /* (padding, not margin, so the plate can sit at the bottom with margin-top: auto) */
+/* When the content is shorter than the panel, the plate sits at the bottom (margin-top: auto) and the space opens up above it, not in
+   the red bar. On the landing panel the sand story band takes that space (client edit). */
 .panel-body:has(> .base-plate) { display: flex; flex-direction: column; }
 .panel-body:has(> .base-plate) > * { flex-shrink: 0; }
-.panel-body > .base-plate { flex: 1 0 auto; display: flex; flex-direction: column; }
-.panel-body > .base-plate > .back-top { flex: 1; }
+.panel-body > .base-plate { margin-top: auto; }
+.panel-body > .home { flex-grow: 1; }
+.base-plate.on-band .back-top { padding-bottom: 56px; } /* the landing's Back to top sits 56px above the bottom of the pane */
 /* On the landing panel the story band's sand carries on through a 16px gap (client edit; the profiles keep 64px), down to the plate. */
-.base-plate.on-band { margin-top: 0; padding-top: 16px; background: var(--sand-dark); }
+.base-plate.on-band { padding-top: 16px; background: var(--sand-dark); }
 /* Current profile layout (client edit): the white nearby section carries on down to the plate, keeping the 64px of space above it. */
-.base-plate.on-white { margin-top: 0; padding-top: 64px; background: var(--white); }
+.base-plate.on-white { padding-top: 64px; background: var(--white); }
 .base-plate > img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 67; }
 .back-top {
   display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: -1px;
