@@ -146,6 +146,6 @@ a.index-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 0
 .index-howto { margin: 24px 0 0 var(--options-indent); max-width: 26em; font-size: var(--options-size); line-height: 1.4; letter-spacing: 0; font-weight: var(--index-weight-copy); text-shadow: 0 0 2px var(--index-bg), 0 0 4px var(--index-bg), 0 0 6px var(--index-bg), 0 0 8px var(--index-bg); }
 .index-howto .option-label { margin-bottom: 10px; }
 .index-howto p + p { margin-top: 10px; }
-.index-howto kbd { font: inherit; font-weight: var(--index-weight-link); border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+.index-howto kbd { font: inherit; font-weight: var(--index-weight-link); border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px 0; white-space: nowrap; }
 /* Keep the footer rule clear of an expanded Changes list */
 .index-main { padding-bottom: 56px; }
