@@ -67,16 +67,11 @@ button { font: inherit; color: inherit; background: none; padding: 0; cursor: po
 .ring-4 { left: 22.737%; top: 22.080%; width: 55.782%; }
 .ring-5 { left: 18.557%; top: 17.940%; width: 63.981%; }
 .ring-6 { left: 15.579%; top: 14.596%; width: 70.671%; }
-/* Each ring turns very slowly about its own centre, alternate rings the opposite way (one turn takes 4 to 9 minutes) */
+/* The whole pattern turns very slowly as one piece, about the middle of its rings (one turn every 6 minutes), so it reads as the
+   original illustration rotating. The rings' own centres sit within about 2% of each other, so 50% 49.5% keeps it steady. */
 @keyframes ring-turn { to { transform: rotate(360deg); } }
-.index-pattern .ring { transform-origin: 50% 50%; animation: ring-turn 300s linear infinite; }
-.index-pattern .ring-1 { animation-duration: 240s; }
-.index-pattern .ring-2 { animation-duration: 300s; animation-direction: reverse; }
-.index-pattern .ring-3 { animation-duration: 360s; }
-.index-pattern .ring-4 { animation-duration: 420s; animation-direction: reverse; }
-.index-pattern .ring-5 { animation-duration: 480s; }
-.index-pattern .ring-6 { animation-duration: 540s; animation-direction: reverse; }
-@media (prefers-reduced-motion: reduce) { .index-pattern .ring { animation: none; } }
+.index-pattern { transform-origin: 50% 49.5%; animation: ring-turn 360s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .index-pattern { animation: none; } }
 
 /* Screens: only the current one shows, plus the one leaving while they slide (launch.js) */
 .index-phases { position: relative; isolation: isolate; overflow-x: clip; }
@@ -146,3 +141,11 @@ a.index-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 0
 
 /* Where a ring does cross text, a halo in the background colour keeps it readable */
 .index-options, .index-build { text-shadow: 0 0 2px var(--index-bg), 0 0 4px var(--index-bg), 0 0 6px var(--index-bg), 0 0 8px var(--index-bg); }
+
+/* Under the big link: how to open the options and colour panels */
+.index-howto { margin: 24px 0 0 var(--options-indent); max-width: 26em; font-size: var(--options-size); line-height: 1.4; letter-spacing: 0; font-weight: var(--index-weight-copy); text-shadow: 0 0 2px var(--index-bg), 0 0 4px var(--index-bg), 0 0 6px var(--index-bg), 0 0 8px var(--index-bg); }
+.index-howto .option-label { margin-bottom: 10px; }
+.index-howto p + p { margin-top: 10px; }
+.index-howto kbd { font: inherit; font-weight: var(--index-weight-link); border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+/* Keep the footer rule clear of an expanded Changes list */
+.index-main { padding-bottom: 56px; }
