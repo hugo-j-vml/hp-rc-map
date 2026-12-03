@@ -550,6 +550,8 @@ img.hero { width: 100%; border-radius: 0; }
 /* Option "Custom map colours": region and community names take their own colour and outline (the highlighted name keeps its own look). */
 .map.custom-map .region-label { color: var(--cm-rlabel); text-shadow: var(--cm-rlabelWeight) 0 0 var(--cm-rlabelOutline), calc(-1 * var(--cm-rlabelWeight)) 0 0 var(--cm-rlabelOutline), 0 var(--cm-rlabelWeight) 0 var(--cm-rlabelOutline), 0 calc(-1 * var(--cm-rlabelWeight)) 0 var(--cm-rlabelOutline), var(--cm-rlabelWeight) var(--cm-rlabelWeight) 0 var(--cm-rlabelOutline), calc(-1 * var(--cm-rlabelWeight)) calc(-1 * var(--cm-rlabelWeight)) 0 var(--cm-rlabelOutline), var(--cm-rlabelWeight) calc(-1 * var(--cm-rlabelWeight)) 0 var(--cm-rlabelOutline), calc(-1 * var(--cm-rlabelWeight)) var(--cm-rlabelWeight) 0 var(--cm-rlabelOutline); }
 .map.custom-map .marker:not(:hover):not(:focus-visible):not(.selected) .marker-label { color: var(--cm-nlabel); text-shadow: var(--cm-nlabelWeight) 0 0 var(--cm-nlabelOutline), calc(-1 * var(--cm-nlabelWeight)) 0 0 var(--cm-nlabelOutline), 0 var(--cm-nlabelWeight) 0 var(--cm-nlabelOutline), 0 calc(-1 * var(--cm-nlabelWeight)) 0 var(--cm-nlabelOutline), var(--cm-nlabelWeight) var(--cm-nlabelWeight) 0 var(--cm-nlabelOutline), calc(-1 * var(--cm-nlabelWeight)) calc(-1 * var(--cm-nlabelWeight)) 0 var(--cm-nlabelOutline), var(--cm-nlabelWeight) calc(-1 * var(--cm-nlabelWeight)) 0 var(--cm-nlabelOutline), calc(-1 * var(--cm-nlabelWeight)) var(--cm-nlabelWeight) 0 var(--cm-nlabelOutline); }
+.map.custom-map.no-rlabel-outline .region-label { text-shadow: none; }
+.map.custom-map.no-nlabel-outline .marker:not(:hover):not(:focus-visible):not(.selected) .marker-label { text-shadow: none; }
 /* 3px centred on the edge and clipped to the state leaves the design's 1.5px stroke on the inside. */
 .map-stage .state-edge { fill: none; stroke: var(--navy); stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-width: 3; }
 .map-labels { position: absolute; inset: 0; pointer-events: none; }
@@ -779,7 +781,7 @@ img.hero { width: 100%; border-radius: 0; }
 }
 .option-text strong { display: block; font-weight: 600; }
 .option-text small { display: block; font-size: 12px; color: #b5b5b5; margin-top: 2px; }
-.option-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.option-row input, .ms-row input[type="checkbox"] { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .option-row.disabled { opacity: .4; cursor: default; }
 .switch {
   position: relative; flex-shrink: 0; width: 40px; height: 24px;
@@ -789,13 +791,13 @@ img.hero { width: 100%; border-radius: 0; }
   content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
   border-radius: 50%; background: var(--white); transition: transform .15s ease, background .15s ease;
 }
-.option-row input:checked + .switch { background: var(--white); }
-.option-row input:checked + .switch::after { transform: translateX(16px); background: #000; }
-.option-row input:focus-visible + .switch { outline: 2px solid var(--white); outline-offset: 2px; }
+.option-row input:checked + .switch, .ms-row input:checked + .switch { background: var(--white); }
+.option-row input:checked + .switch::after, .ms-row input:checked + .switch::after { transform: translateX(16px); background: #000; }
+.option-row input:focus-visible + .switch, .ms-row input:focus-visible + .switch { outline: 2px solid var(--white); outline-offset: 2px; }
 .map-style { padding: 12px 0; border-top: 1px solid #333; }
 .map-style-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
 .map-style-head button { border: 1px solid var(--white); border-radius: var(--radius); padding: 4px 10px; font-size: 12px; font-weight: 600; color: var(--white); }
-.ms-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 0; }
+.ms-row { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 0; }
 .ms-pick { display: flex; align-items: center; gap: 8px; }
 .ms-row input { font: inherit; color: var(--white); background: #1c1c1c; border: 1px solid #555; border-radius: 4px; }
 .ms-hex { width: 84px; padding: 4px 8px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; text-transform: lowercase; }

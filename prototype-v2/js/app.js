@@ -1209,9 +1209,11 @@
     { id: "swis", label: "Blank area (South West)", type: "color", def: "#fbfbfa" },
     { id: "sea", label: "Sea", type: "color", def: "#e3ebf7" },
     { id: "rlabel", group: "Region names", label: "Text colour", type: "color", def: "#780d02" },
+    { id: "rlabelOn", label: "Outline", type: "switch", def: true },
     { id: "rlabelOutline", label: "Outline colour", type: "color", def: "#ffffff" },
     { id: "rlabelWeight", label: "Outline weight (px)", type: "number", def: 1 },
     { id: "nlabel", group: "Community names", label: "Text colour", type: "color", def: "#001e3c" },
+    { id: "nlabelOn", label: "Outline", type: "switch", def: true },
     { id: "nlabelOutline", label: "Outline colour", type: "color", def: "#ffffff" },
     { id: "nlabelWeight", label: "Outline weight (px)", type: "number", def: 1 }
   ];
@@ -1222,7 +1224,9 @@
     var params = new URLSearchParams(location.search);
     MAP_STYLE.forEach(function (m) {
       var v = params.has("m_" + m.id) ? params.get("m_" + m.id) : saved[m.id];
-      if (m.type === "color") {
+      if (m.type === "switch") {
+        out[m.id] = v === undefined ? m.def : (v === true || v === "1" || v === 1);
+      } else if (m.type === "color") {
         if (params.has("m_" + m.id) && /^[0-9a-f]{6}$/i.test(v)) v = "#" + v; // links carry hex without the #
         out[m.id] = /^#[0-9a-f]{6}$/i.test(v || "") ? v.toLowerCase() : m.def;
       } else {
@@ -1250,7 +1254,7 @@
   function optionsLink() {
     var url = new URL(location.href);
     OPTIONS.forEach(function (o) { url.searchParams.set(o.id, options[o.id] ? "1" : "0"); });
-    if (options.customMap) MAP_STYLE.forEach(function (m) { url.searchParams.set("m_" + m.id, m.type === "color" ? mapStyle[m.id].slice(1) : String(mapStyle[m.id])); });
+    if (options.customMap) MAP_STYLE.forEach(function (m) { url.searchParams.set("m_" + m.id, m.type === "color" ? mapStyle[m.id].slice(1) : m.type === "switch" ? (mapStyle[m.id] ? "1" : "0") : String(mapStyle[m.id])); });
     return url.toString();
   }
 
@@ -1274,6 +1278,9 @@
     return '<div class="map-style"><div class="map-style-head"><strong>Custom colours</strong><button type="button" data-options="reset-map">Reset</button></div>' +
       MAP_STYLE.map(function (m) {
         var v = mapStyle[m.id], head = m.group ? '<div class="ms-group">' + m.group + "</div>" : "";
+        if (m.type === "switch") {
+          return head + '<label class="ms-row"><span>' + m.label + '</span><input type="checkbox" role="switch" data-mapstyle="' + m.id + '"' + (v ? " checked" : "") + '><span class="switch" aria-hidden="true"></span></label>';
+        }
         if (m.type === "number") {
           return head + '<label class="ms-row"><span>' + m.label + '</span><input type="number" data-mapstyle="' + m.id + '" min="0" max="12" step="0.5" value="' + v + '"></label>';
         }
@@ -1309,7 +1316,9 @@
       var id = e.target.dataset.mapstyle || e.target.dataset.mapstyleHex;
       if (!id) return;
       var m = MAP_STYLE.filter(function (x) { return x.id === id; })[0], v = e.target.value.trim();
-      if (m.type === "color") {
+      if (m.type === "switch") {
+        v = e.target.checked;
+      } else if (m.type === "color") {
         if (v.charAt(0) !== "#") v = "#" + v;
         if (!/^#[0-9a-f]{6}$/i.test(v)) return; // wait until the hex code is complete
         v = v.toLowerCase();
@@ -1356,7 +1365,11 @@
     var mapEl = document.getElementById("map");
     el.stage.classList.toggle("custom-map", custom);
     mapEl.classList.toggle("custom-map", custom);
+    // A name's outline is off when its switch is off or its weight is 0 (a 0px shadow would still leave a faint fringe).
+    mapEl.classList.toggle("no-rlabel-outline", custom && (!mapStyle.rlabelOn || mapStyle.rlabelWeight === 0));
+    mapEl.classList.toggle("no-nlabel-outline", custom && (!mapStyle.nlabelOn || mapStyle.nlabelWeight === 0));
     MAP_STYLE.forEach(function (m) {
+      if (m.type === "switch") return;
       var val = m.type === "number" ? mapStyle[m.id] + "px" : mapStyle[m.id]; // CSS variables --cm-<id> (see .custom-map in styles.css)
       if (custom) { el.stage.style.setProperty("--cm-" + m.id, val); mapEl.style.setProperty("--cm-" + m.id, val); }
       else { el.stage.style.removeProperty("--cm-" + m.id); mapEl.style.removeProperty("--cm-" + m.id); }
