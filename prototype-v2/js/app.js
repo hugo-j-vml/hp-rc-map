@@ -1139,11 +1139,16 @@
     var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== "checkbox";
     if (e.shiftKey && e.key.toLowerCase() === "o" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
-      toggleOptions();
+      togglePanel("options");
       return;
     }
-    if (e.key === "Escape" && !el.options.hidden) {
-      toggleOptions(false);
+    if (e.shiftKey && e.key.toLowerCase() === "c" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      togglePanel("colours");
+      return;
+    }
+    if (e.key === "Escape" && (!el.colours.hidden || !el.options.hidden)) {
+      if (!el.colours.hidden) togglePanel("colours", false); else togglePanel("options", false);
       return;
     }
     if (e.key === "Escape" && state.resultsOpen && document.getElementById("results")) {
@@ -1178,30 +1183,37 @@
   var OPTIONS = [
     { id: "ngLands", label: "Goldfields takes in the NG lands",
       description: "Redraws Esperance/Goldfields north along the border to cover the Ngaanyatjarra lands communities it services, instead of the poster's straight band.", initial: false },
-    { id: "regionColours", label: "Region-specific colours",
+    { id: "regionColours", panel: "colours", label: "Region-specific colours",
       description: "Gives each service area its own flat colour with no borders: a pale green Kimberley, pale teal Pilbara, pale yellow Gascoyne/Mid West and pale blue Esperance/Goldfields.", initial: false },
-    { id: "rcPalette", label: "RC palette colours",
+    { id: "rcPalette", panel: "colours", label: "RC palette colours",
       description: "Gives each service area a strong flat colour from the RC palette: sage green Kimberley, yellow Pilbara, orange Gascoyne/Mid West and bush green Esperance/Goldfields.", initial: false },
-    { id: "customMap", label: "Custom map colours",
-      description: "Opens colour pickers for each service area's fill, the outline colour and weight, the blank area and the sea, so colours can be tried live. Takes over from the two colour options above.", initial: false },
+    { id: "customMap", panel: "colours", label: "Custom map colours",
+      description: "Opens colour pickers for each service area's fill, the outline colour and weight, the blank area, the sea, and the region and community names (colour, outline colour and outline weight), so colours can be tried live. Takes over from the two colour options.", initial: false },
     { id: "classicProfile", label: "Content pane layout variant",
       description: "Switches profiles to the earlier layout: a header that stays put, with the name under the photo and no phonetics.", initial: false },
   ];
   var OPTIONS_KEY = "rcm-prototype-options";
   el.options = document.getElementById("options");
+  el.colours = document.getElementById("colours"); // Shift + C: every colour option
   var options = loadOptions();
 
   // Custom map colours (option "Custom map colours"): the values the pickers set. They start from today's default look.
   var MAP_STYLE_KEY = "rcm-map-style";
   var MAP_STYLE = [
-    { id: "kimberley", label: "Kimberley fill", type: "color", def: "#eae7e2" },
+    { id: "kimberley", group: "Service areas", label: "Kimberley fill", type: "color", def: "#eae7e2" },
     { id: "pilbara", label: "Pilbara fill", type: "color", def: "#f2f0ec" },
     { id: "gascoyne", label: "Gascoyne/Mid West fill", type: "color", def: "#f7f6f4" },
     { id: "goldfields", label: "Esperance/Goldfields fill", type: "color", def: "#f2f0ec" },
     { id: "stroke", label: "Outline colour", type: "color", def: "#d9d3ca" },
     { id: "weight", label: "Outline weight (px)", type: "number", def: 2 },
     { id: "swis", label: "Blank area (South West)", type: "color", def: "#fbfbfa" },
-    { id: "sea", label: "Sea", type: "color", def: "#e3ebf7" }
+    { id: "sea", label: "Sea", type: "color", def: "#e3ebf7" },
+    { id: "rlabel", group: "Region names", label: "Text colour", type: "color", def: "#780d02" },
+    { id: "rlabelOutline", label: "Outline colour", type: "color", def: "#ffffff" },
+    { id: "rlabelWeight", label: "Outline weight (px)", type: "number", def: 1 },
+    { id: "nlabel", group: "Community names", label: "Text colour", type: "color", def: "#001e3c" },
+    { id: "nlabelOutline", label: "Outline colour", type: "color", def: "#ffffff" },
+    { id: "nlabelWeight", label: "Outline weight (px)", type: "number", def: 1 }
   ];
   var mapStyle = loadMapStyle();
   function loadMapStyle() {
@@ -1242,86 +1254,94 @@
     return url.toString();
   }
 
-  function renderOptions() {
-    el.options.innerHTML =
-      '<div class="options-head"><h2 id="options-title">Prototype options</h2>' +
-      '<button type="button" data-options="close" aria-label="Close options">' + icon("close") + "</button></div>" +
-      '<ul class="options-list">' + OPTIONS.map(function (o) {
+  // Two panels share this code: Shift + O (layout options) and Shift + C (colour options).
+  function panelEl(kind) { return kind === "colours" ? el.colours : el.options; }
+  function renderPanel(kind) {
+    var colours = kind === "colours";
+    panelEl(kind).innerHTML =
+      '<div class="options-head"><h2 id="' + kind + '-title">' + (colours ? "Colour options" : "Prototype options") + "</h2>" +
+      '<button type="button" data-options="close" aria-label="Close">' + icon("close") + "</button></div>" +
+      '<ul class="options-list">' + OPTIONS.filter(function (o) { return (o.panel || "options") === kind; }).map(function (o) {
         // An option that builds on another (set with requires) is greyed out until that one is on.
         var off = o.requires && !options[o.requires];
         return '<li><label class="option-row' + (off ? " disabled" : "") + '"><span class="option-text"><strong>' + esc(o.label) + "</strong><small>" + esc(o.description) + "</small></span>" +
           '<input type="checkbox" role="switch" data-option="' + o.id + '"' + (options[o.id] ? " checked" : "") + (off ? " disabled" : "") + '><span class="switch" aria-hidden="true"></span></label></li>';
       }).join("") + "</ul>" +
-      (options.customMap ? mapStyleHtml() : "") +
-      '<div class="options-foot"><button type="button" data-options="copy">Copy link with these options</button><small>Shift + O to show or hide</small></div>';
+      (colours && options.customMap ? mapStyleHtml() : "") +
+      '<div class="options-foot"><button type="button" data-options="copy">Copy link with these options</button><small>Shift + ' + (colours ? "C" : "O") + " to show or hide</small></div>";
   }
   function mapStyleHtml() {
-    return '<div class="map-style"><div class="map-style-head"><strong>Map colours</strong><button type="button" data-options="reset-map">Reset</button></div>' +
+    return '<div class="map-style"><div class="map-style-head"><strong>Custom colours</strong><button type="button" data-options="reset-map">Reset</button></div>' +
       MAP_STYLE.map(function (m) {
-        var v = mapStyle[m.id];
+        var v = mapStyle[m.id], head = m.group ? '<div class="ms-group">' + m.group + "</div>" : "";
         if (m.type === "number") {
-          return '<label class="ms-row"><span>' + m.label + '</span><input type="number" data-mapstyle="' + m.id + '" min="0" max="12" step="0.5" value="' + v + '"></label>';
+          return head + '<label class="ms-row"><span>' + m.label + '</span><input type="number" data-mapstyle="' + m.id + '" min="0" max="12" step="0.5" value="' + v + '"></label>';
         }
-        return '<label class="ms-row"><span>' + m.label + '</span><span class="ms-pick"><input type="text" class="ms-hex" data-mapstyle-hex="' + m.id + '" value="' + v + '" maxlength="7" spellcheck="false" aria-label="' + m.label + ' hex code">' +
+        return head + '<label class="ms-row"><span>' + m.label + '</span><span class="ms-pick"><input type="text" class="ms-hex" data-mapstyle-hex="' + m.id + '" value="' + v + '" maxlength="7" spellcheck="false" aria-label="' + m.label + ' hex code">' +
           '<input type="color" data-mapstyle="' + m.id + '" value="' + v + '"></span></label>';
       }).join("") + "</div>";
   }
-  function toggleOptions(show) {
-    show = show === undefined ? el.options.hidden : show;
-    if (show) renderOptions();
-    el.options.hidden = !show;
-    if (show) el.options.querySelector("input").focus();
+  function togglePanel(kind, show) {
+    var node = panelEl(kind);
+    show = show === undefined ? node.hidden : show;
+    if (show) renderPanel(kind);
+    node.hidden = !show;
+    if (show) node.querySelector("input").focus();
   }
-  el.options.addEventListener("change", function (e) {
-    var id = e.target.dataset.option;
-    if (!id) return;
-    options[id] = e.target.checked;
-    // The two colour options are alternatives: turning one on turns the other off.
-    if (e.target.checked && id === "rcPalette") { options.regionColours = false; options.customMap = false; }
-    if (e.target.checked && id === "regionColours") { options.rcPalette = false; options.customMap = false; }
-    if (e.target.checked && id === "customMap") { options.rcPalette = false; options.regionColours = false; }
-    saveOptions();
-    applyOptions();
-    if (id === "classicProfile" && state.view === "profile") render(); // the profile's markup differs between layouts
-    renderOptions();
-    var again = el.options.querySelector('[data-option="' + id + '"]');
-    if (again) again.focus();
-  });
-  // Pickers, hex boxes and the weight box apply live as they change, without redrawing the panel (which would drop focus).
-  el.options.addEventListener("input", function (e) {
-    var id = e.target.dataset.mapstyle || e.target.dataset.mapstyleHex;
-    if (!id) return;
-    var m = MAP_STYLE.filter(function (x) { return x.id === id; })[0], v = e.target.value.trim();
-    if (m.type === "color") {
-      if (v.charAt(0) !== "#") v = "#" + v;
-      if (!/^#[0-9a-f]{6}$/i.test(v)) return; // wait until the hex code is complete
-      v = v.toLowerCase();
-      var other = el.options.querySelector(e.target.dataset.mapstyle ? '[data-mapstyle-hex="' + id + '"]' : '[data-mapstyle="' + id + '"]');
-      if (other && other !== e.target) other.value = v;
-    } else {
-      v = parseFloat(v);
-      if (!isFinite(v) || v < 0 || v > 12) return;
-    }
-    mapStyle[id] = v;
-    saveMapStyle();
-    applyOptions();
-  });
-  el.options.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-options]");
-    if (!t) return;
-    if (t.dataset.options === "reset-map") {
-      MAP_STYLE.forEach(function (m) { mapStyle[m.id] = m.def; });
+  function wirePanel(node, kind) {
+    node.addEventListener("change", function (e) {
+      var id = e.target.dataset.option;
+      if (!id) return;
+      options[id] = e.target.checked;
+      // The colour options are alternatives: turning one on turns the others off.
+      if (e.target.checked && id === "rcPalette") { options.regionColours = false; options.customMap = false; }
+      if (e.target.checked && id === "regionColours") { options.rcPalette = false; options.customMap = false; }
+      if (e.target.checked && id === "customMap") { options.rcPalette = false; options.regionColours = false; }
+      saveOptions();
+      applyOptions();
+      if (id === "classicProfile" && state.view === "profile") render(); // the profile's markup differs between layouts
+      renderPanel(kind);
+      var again = node.querySelector('[data-option="' + id + '"]');
+      if (again) again.focus();
+    });
+    // Pickers, hex boxes and weight boxes apply live as they change, without redrawing the panel (which would drop focus).
+    node.addEventListener("input", function (e) {
+      var id = e.target.dataset.mapstyle || e.target.dataset.mapstyleHex;
+      if (!id) return;
+      var m = MAP_STYLE.filter(function (x) { return x.id === id; })[0], v = e.target.value.trim();
+      if (m.type === "color") {
+        if (v.charAt(0) !== "#") v = "#" + v;
+        if (!/^#[0-9a-f]{6}$/i.test(v)) return; // wait until the hex code is complete
+        v = v.toLowerCase();
+        var other = node.querySelector(e.target.dataset.mapstyle ? '[data-mapstyle-hex="' + id + '"]' : '[data-mapstyle="' + id + '"]');
+        if (other && other !== e.target) other.value = v;
+      } else {
+        v = parseFloat(v);
+        if (!isFinite(v) || v < 0 || v > 12) return;
+      }
+      mapStyle[id] = v;
       saveMapStyle();
       applyOptions();
-      renderOptions();
-    }
-    if (t.dataset.options === "close") toggleOptions(false);
-    if (t.dataset.options === "copy") {
-      var link = optionsLink();
-      if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { toast("Link copied"); }, function () { toast(link); });
-      else toast(link);
-    }
-  });
+    });
+    node.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-options]");
+      if (!t) return;
+      if (t.dataset.options === "reset-map") {
+        MAP_STYLE.forEach(function (m) { mapStyle[m.id] = m.def; });
+        saveMapStyle();
+        applyOptions();
+        renderPanel(kind);
+      }
+      if (t.dataset.options === "close") togglePanel(kind, false);
+      if (t.dataset.options === "copy") {
+        var link = optionsLink();
+        if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { toast("Link copied"); }, function () { toast(link); });
+        else toast(link);
+      }
+    });
+  }
+  wirePanel(el.options, "options");
+  wirePanel(el.colours, "colours");
   function showRegionVariant() {
     var variant = options.ngLands ? "ngLands" : "poster"; // option "Goldfields takes in the NG lands"
     el.stage.querySelectorAll(".regions").forEach(function (g) { g.style.display = g.dataset.variant === variant ? "" : "none"; });
@@ -1334,11 +1354,10 @@
     var custom = !!options.customMap;
     var palette = !custom && !!options.rcPalette, pale = !custom && !!options.regionColours && !palette;
     var mapEl = document.getElementById("map");
-    el.options.classList.toggle("map-editing", custom); // moves the panel off the map so the colours can be judged
     el.stage.classList.toggle("custom-map", custom);
     mapEl.classList.toggle("custom-map", custom);
     MAP_STYLE.forEach(function (m) {
-      var val = m.type === "number" ? mapStyle[m.id] + "px" : mapStyle[m.id];
+      var val = m.type === "number" ? mapStyle[m.id] + "px" : mapStyle[m.id]; // CSS variables --cm-<id> (see .custom-map in styles.css)
       if (custom) { el.stage.style.setProperty("--cm-" + m.id, val); mapEl.style.setProperty("--cm-" + m.id, val); }
       else { el.stage.style.removeProperty("--cm-" + m.id); mapEl.style.removeProperty("--cm-" + m.id); }
     });

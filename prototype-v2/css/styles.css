@@ -547,6 +547,9 @@ img.hero { width: 100%; border-radius: 0; }
 .map-stage.custom-map .region-pilbara { fill: var(--cm-pilbara); }
 .map-stage.custom-map .region-gascoyne { fill: var(--cm-gascoyne); }
 .map-stage.custom-map .region-goldfields { fill: var(--cm-goldfields); }
+/* Option "Custom map colours": region and community names take their own colour and outline (the highlighted name keeps its own look). */
+.map.custom-map .region-label { color: var(--cm-rlabel); text-shadow: var(--cm-rlabelWeight) 0 0 var(--cm-rlabelOutline), calc(-1 * var(--cm-rlabelWeight)) 0 0 var(--cm-rlabelOutline), 0 var(--cm-rlabelWeight) 0 var(--cm-rlabelOutline), 0 calc(-1 * var(--cm-rlabelWeight)) 0 var(--cm-rlabelOutline), var(--cm-rlabelWeight) var(--cm-rlabelWeight) 0 var(--cm-rlabelOutline), calc(-1 * var(--cm-rlabelWeight)) calc(-1 * var(--cm-rlabelWeight)) 0 var(--cm-rlabelOutline), var(--cm-rlabelWeight) calc(-1 * var(--cm-rlabelWeight)) 0 var(--cm-rlabelOutline), calc(-1 * var(--cm-rlabelWeight)) var(--cm-rlabelWeight) 0 var(--cm-rlabelOutline); }
+.map.custom-map .marker:not(:hover):not(:focus-visible):not(.selected) .marker-label { color: var(--cm-nlabel); text-shadow: var(--cm-nlabelWeight) 0 0 var(--cm-nlabelOutline), calc(-1 * var(--cm-nlabelWeight)) 0 0 var(--cm-nlabelOutline), 0 var(--cm-nlabelWeight) 0 var(--cm-nlabelOutline), 0 calc(-1 * var(--cm-nlabelWeight)) 0 var(--cm-nlabelOutline), var(--cm-nlabelWeight) var(--cm-nlabelWeight) 0 var(--cm-nlabelOutline), calc(-1 * var(--cm-nlabelWeight)) calc(-1 * var(--cm-nlabelWeight)) 0 var(--cm-nlabelOutline), var(--cm-nlabelWeight) calc(-1 * var(--cm-nlabelWeight)) 0 var(--cm-nlabelOutline), calc(-1 * var(--cm-nlabelWeight)) var(--cm-nlabelWeight) 0 var(--cm-nlabelOutline); }
 /* 3px centred on the edge and clipped to the state leaves the design's 1.5px stroke on the inside. */
 .map-stage .state-edge { fill: none; stroke: var(--navy); stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-width: 3; }
 .map-labels { position: absolute; inset: 0; pointer-events: none; }
@@ -760,7 +763,10 @@ img.hero { width: 100%; border-radius: 0; }
   box-shadow: 0 8px 24px rgba(0, 0, 0, .3); font-size: 14px;
 }
 .options[hidden] { display: none; }
-@media (min-width: 901px) { .options.map-editing { right: auto; left: 16px; } } /* with the colour pickers open, sit over the side panel rather than the map */
+/* The colour panel (Shift + C) sits over the side panel, so the map stays in view while colours are judged. */
+@media (min-width: 901px) { #colours { right: auto; left: 16px; } }
+.options { max-width: calc(100vw - 32px); }
+.ms-group { margin: 14px 0 2px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #b5b5b5; }
 .options :focus-visible { outline-color: var(--white); }
 .options-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .options-head h2 { font-size: 16px; font-weight: 600; }
