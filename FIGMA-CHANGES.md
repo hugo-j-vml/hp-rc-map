@@ -174,3 +174,4 @@ The landing Filters button is Core/Navy `#001E3C` (2px outline, text and count b
 - **Filters have no show more:** opening Type of work lists all 10 options; the "Show 5 more" / "Show fewer" link is removed.
 - **Filter options one size:** Program options' icons are 32px like Type of work's (were 48px); the 72px minimum height is gone, so tiles are 56px or as tall as their description needs.
 - **Type of work placeholders:** options without an icon show a dashed crossed box (32px) in the icon's place so labels line up.
+- **Square service-area corners:** the four service areas are plain polygons with square corners (the design rounds them 4px, which left notches where areas meet). The coastline is unchanged.

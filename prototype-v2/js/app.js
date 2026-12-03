@@ -226,20 +226,10 @@
     requestAnimationFrame(step);
   }
 
-  // The creative's map rounds every service-area corner by 4px at the whole-of-WA view (the corner radius in the creative's Figma).
-  // That's 4.8 units in the outline's space, as the creative's map draws the state at 0.83 of its size.
-  var REGION_CORNER = 4.8;
-  function roundedPath(pts, radius) {
-    var n = pts.length, d = "";
-    for (var i = 0; i < n; i++) {
-      var p = pts[i], a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n];
-      var la = Math.hypot(a.x - p.x, a.y - p.y), lb = Math.hypot(b.x - p.x, b.y - p.y);
-      var r = Math.min(radius, la / 2, lb / 2);
-      var p1 = { x: p.x + (a.x - p.x) / la * r, y: p.y + (a.y - p.y) / la * r };
-      var p2 = { x: p.x + (b.x - p.x) / lb * r, y: p.y + (b.y - p.y) / lb * r };
-      d += (i ? "L" : "M") + p1.x.toFixed(2) + " " + p1.y.toFixed(2) + "Q" + p.x.toFixed(2) + " " + p.y.toFixed(2) + " " + p2.x.toFixed(2) + " " + p2.y.toFixed(2);
-    }
-    return d + "Z";
+  // Service areas are plain polygons (client edit): the corners used to be rounded 4px, which left small notches where three
+  // areas meet. The coastline keeps the creative's smoothed shape.
+  function polygonPath(pts) {
+    return pts.map(function (p, i) { return (i ? "L" : "M") + p.x.toFixed(2) + " " + p.y.toFixed(2); }).join("") + "Z";
   }
 
   function drawOutline() {
@@ -273,7 +263,7 @@
       regionGroup.dataset.variant = variant;
       C.regions.forEach(function (r) {
         var pts = shapes[r.id].map(function (pt) { return window.projectWA(pt[1], pt[0]); });
-        regionGroup.appendChild(path(roundedPath(pts, REGION_CORNER), "region region-" + r.id));
+        regionGroup.appendChild(path(polygonPath(pts), "region region-" + r.id));
       });
       group.appendChild(regionGroup);
     });
