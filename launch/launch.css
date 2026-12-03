@@ -67,6 +67,16 @@ button { font: inherit; color: inherit; background: none; padding: 0; cursor: po
 .ring-4 { left: 22.737%; top: 22.080%; width: 55.782%; }
 .ring-5 { left: 18.557%; top: 17.940%; width: 63.981%; }
 .ring-6 { left: 15.579%; top: 14.596%; width: 70.671%; }
+/* Each ring turns very slowly about its own centre, alternate rings the opposite way (one turn takes 4 to 9 minutes) */
+@keyframes ring-turn { to { transform: rotate(360deg); } }
+.index-pattern .ring { transform-origin: 50% 50%; animation: ring-turn 300s linear infinite; }
+.index-pattern .ring-1 { animation-duration: 240s; }
+.index-pattern .ring-2 { animation-duration: 300s; animation-direction: reverse; }
+.index-pattern .ring-3 { animation-duration: 360s; }
+.index-pattern .ring-4 { animation-duration: 420s; animation-direction: reverse; }
+.index-pattern .ring-5 { animation-duration: 480s; }
+.index-pattern .ring-6 { animation-duration: 540s; animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) { .index-pattern .ring { animation: none; } }
 
 /* Screens: only the current one shows, plus the one leaving while they slide (launch.js) */
 .index-phases { position: relative; isolation: isolate; overflow-x: clip; }
