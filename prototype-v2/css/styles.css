@@ -729,6 +729,12 @@ img.hero { width: 100%; border-radius: 0; }
 
 /* The creative's base plate (Figma 166:10023) over a solid desert/dark bar with "Back to top", at the panel's width only. */
 .base-plate { margin-top: 64px; }
+/* When the content is shorter than the panel, the plate's red bar grows to reach the bottom, so there is no gap under it and no
+   needless scrolling (client edit). */
+.panel-body:has(> .base-plate) { display: flex; flex-direction: column; }
+.panel-body:has(> .base-plate) > * { flex-shrink: 0; }
+.panel-body > .base-plate { flex: 1 0 auto; display: flex; flex-direction: column; }
+.panel-body > .base-plate > .back-top { flex: 1; }
 /* On the landing panel the story band's sand carries on through a 16px gap (client edit; the profiles keep 64px), down to the plate. */
 .base-plate.on-band { margin-top: 0; padding-top: 16px; background: var(--sand-dark); }
 /* Current profile layout (client edit): the white nearby section carries on down to the plate, keeping the 64px of space above it. */
