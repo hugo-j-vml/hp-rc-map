@@ -95,37 +95,37 @@ window.RC_CONTENT = {
   // Sample works from the Figma profile screens. Real works data still to come from Horizon Power.
   works: [
     { community: "papulankutja", program: "regen", type: "power-stations", status: "in-progress", icon: "battery",
-      title: "New hybrid power station: sun, battery and diesel back-up", when: "Underway [2026]" },
+      title: "New hybrid power station: sun, battery and diesel back-up", when: "Underway [DATE]" },
     { community: "papulankutja", program: "regen", type: "fuel-tanks", status: "completed", icon: "fuel",
-      title: "Fuel tank replacement", when: "Completed [2024]" },
+      title: "Fuel tank replacement", when: "Completed [DATE]" },
     { community: "papulankutja", program: "cdnp", type: "pole-testing", status: "in-progress", icon: "power-lines",
-      title: "Pole testing and safety checks", when: "Underway [2026]" },
+      title: "Pole testing and safety checks", when: "Underway [DATE]" },
     { community: "papulankutja", program: "ami", type: "smart-meters", status: "planned", icon: "meter",
-      title: "New power meters that send live updates", when: "Planned [FY27–28]" },
+      title: "New power meters that send live updates", when: "Planned [DATE]" },
     { community: "kiwirrkurra", program: "ami", type: "smart-meters", status: "completed", icon: "meter",
-      title: "Smart meters for 57 homes, the clinic, school and store", when: "Completed [year]" },
+      title: "Smart meters for 57 homes, the clinic, school and store", when: "Completed [DATE]" },
   ],
 
   // Added to every community's works (client edit, Nov 2026). It has no program or type of work, so only the status
   // filter matches it. Its icon is the creative's ticked circle, as there's no works icon for a visit.
   firstVisit: { status: "completed", art: "images/design/milestone-completed.svg",
-    title: "Initial visit and safety inspection", when: "Completed 2025" },
+    title: "Initial visit and safety inspection", when: "Completed [DATE]" },
 
   // Placeholder works for communities with no sample works above: every profile shows something completed or planned.
   // Picked per community in worksFor() (app.js). Replace with real works data from Horizon Power.
   placeholderWorks: [
     { program: "regen", type: "fuel-tanks", status: "completed", icon: "fuel",
-      title: "Fuel tank replacement", when: "Completed [2024]" },
+      title: "Fuel tank replacement", when: "Completed [DATE]" },
     { program: "ami", type: "smart-meters", status: "completed", icon: "meter",
-      title: "Smart meters for homes and community buildings", when: "Completed [year]" },
+      title: "Smart meters for homes and community buildings", when: "Completed [DATE]" },
     { program: "cdnp", type: "pole-testing", status: "completed", icon: "power-lines",
-      title: "Pole testing and safety checks", when: "Completed [2025]" },
+      title: "Pole testing and safety checks", when: "Completed [DATE]" },
     { program: "regen", type: "power-stations", status: "in-progress", icon: "battery",
-      title: "Power station upgrade", when: "Underway [2026]" },
+      title: "Power station upgrade", when: "Underway [DATE]" },
     { program: "cdnp", type: "pole-testing", status: "planned", icon: "power-lines",
-      title: "Pole replacement and network upgrades", when: "Planned [FY27–28]" },
+      title: "Pole replacement and network upgrades", when: "Planned [DATE]" },
     { program: "ami", type: "smart-meters", status: "planned", icon: "meter",
-      title: "New power meters that send live updates", when: "Planned [FY27–28]" },
+      title: "New power meters that send live updates", when: "Planned [DATE]" },
   ],
 
   // The five flagship stories from the brief. Order matches the story list in Figma.
