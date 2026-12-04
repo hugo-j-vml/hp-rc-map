@@ -129,7 +129,7 @@ window.RC_CONTENT = {
   ],
 
   // The five flagship stories from the brief. Order matches the story list in Figma.
-  // The five flagship stories. Story text is a placeholder until HP supplies it (4 Dec 2026): the earlier copy, with figures and
+  // The five flagship stories. Story text is lorem ipsum until HP supplies it (4 Dec 2026): the earlier copy, with figures and
   // dates, couldn't be traced to anything the client supplied. Headlines, summaries, photos and the article link are unverified.
   // Fields in [brackets] are placeholders.
   stories: [
@@ -140,7 +140,8 @@ window.RC_CONTENT = {
       imageAlt: "A large group of community members, Horizon Power staff and partners gathered on red dirt at Papulankutja",
       title: "A new energy future for Papulankutja",
       body: [
-        "[Story text about Papulankutja, to come from Horizon Power.]",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
       ],
       // HP news article that follows the story text. The link text is the article's own title, so it makes sense out of context.
       article: {
@@ -160,7 +161,8 @@ window.RC_CONTENT = {
       imageAlt: "Horizon Power and service provider staff in hi-vis standing together on red dirt beside a termite mound at Kiwirrkurra",
       title: "Smarter meters, easier access to power",
       body: [
-        "[Story text about Kiwirrkurra, to come from Horizon Power.]",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
       ],
     },
     {
@@ -171,7 +173,8 @@ window.RC_CONTENT = {
       imageAlt: "Four women talking outside a shed at Cockatoo Springs",
       title: "Cleaner energy with less reliance on diesel",
       body: [
-        "[Story text about Cockatoo Springs, to come from Horizon Power.]",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
       ],
     },
     {
@@ -181,7 +184,8 @@ window.RC_CONTENT = {
       imageAlt: "A community member and a Horizon Power staff member looking at an illustrated booklet together at Chile Creek",
       title: "Reducing diesel use through renewable energy",
       body: [
-        "[Story text about Chile Creek, to come from Horizon Power.]",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
       ],
     },
     {
@@ -191,7 +195,8 @@ window.RC_CONTENT = {
       imageAlt: "Aerial view at sunrise of a road train and shipping containers beside a building at Four Mile",
       title: "Locally manufactured power for Four Mile",
       body: [
-        "[Story text about Four Mile, to come from Horizon Power.]",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
       ],
     },
   ],
